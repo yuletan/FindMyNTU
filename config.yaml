@@ -28,9 +28,16 @@ views_360:
 filter:
   blur_percentile: 20          # starting point, applied per video
   max_face_pct: 10             # any single face
+  face_needs_person: false     # true: ignore "faces" that are not on a detected person. Proposed at Gate 1
   max_person_pct: 35           # all people together
   person_score_min: 0.35
   phash_max_distance: 8        # against the last KEPT frame; initial value, review at Gate 1
+  # Initial values below are not in the spec. Review at Gate 1.
+  blur_effect_max: 0.45        # a frame is blurred only if this and the percentile agree (0 sharp, 1 blurred)
+  black_max_luma: 16           # mean brightness, 0 to 255
+  flat_max_contrast: 8         # standard deviation of brightness
+  max_close_up_pct: 35         # food, laptops, cups and similar objects together
+  min_edge_pct: 0.5            # almost no edges: sky, ground or a bare wall
 
 labelling:
   propagate_max_sec: 60

@@ -3,6 +3,8 @@ import pytest
 
 from pipeline import checks, manifest
 from pipeline.common import load_chapters, load_places, load_videos
+from pipeline.extract import frame_name, in_ranges
+from pipeline.filtering import decide
 from pipeline.signs import find_room_codes, place_for_code
 
 
@@ -68,3 +70,46 @@ def test_other_checks(tmp_path):
     seg = pd.DataFrame([dict(segment_id="a", start_sec=0, end_sec=200, place_id="gaia", anchor_count=1),
                         dict(segment_id="b", start_sec=0, end_sec=200, place_id="gaia", anchor_count=3)])
     assert checks.long_single_anchor(seg, 180) == ["segment over 180s on one anchor: a"]
+
+
+FILTER = dict(black_max_luma=16, flat_max_contrast=8, max_face_pct=10, max_person_pct=35, max_close_up_pct=35,
+              min_edge_pct=0.5, blur_percentile=20, blur_effect_max=0.45, phash_max_distance=8, face_needs_person=False)
+
+
+def frames(*changes):
+    base = dict(yaw="", luma=100, contrast=50, sharpness=500, blur_effect=0.2, person_pct=0, face_pct=0,
+                face_on_person_pct=0, close_up_pct=0, edge_pct=10)
+    # Hashes that differ in all 64 bits, alternating, so frames are not duplicates unless a test says so.
+    return pd.DataFrame([{**base, "name": f"{i}.jpg", "sec": i, "phash": ("0" if i % 2 else "f") * 16, **c}
+                         for i, c in enumerate(changes)])
+
+
+def test_decide_reasons():
+    df = frames({}, {"luma": 5}, {"face_pct": 11}, {"person_pct": 36}, {"close_up_pct": 36}, {"edge_pct": 0.1})
+    assert list(decide(df, FILTER)) == ["", "blank", "face", "people", "close_up", "no_detail"]
+
+
+def test_decide_blur_needs_both_measures():
+    sharp = [{}] * 8
+    assert decide(frames(*sharp, {"sharpness": 5, "blur_effect": 0.6}), FILTER).iloc[-1] == "blur"
+    assert decide(frames(*sharp, {"sharpness": 5, "blur_effect": 0.3}), FILTER).iloc[-1] == ""
+    assert decide(frames(*sharp, {"blur_effect": 0.6}), FILTER).iloc[-1] == ""
+
+
+def test_decide_keeps_the_sharpest_duplicate_of_each_view():
+    same = "0" * 16
+    df = frames({"phash": same}, {"phash": same, "sharpness": 900}, {"phash": same}, {"phash": same, "yaw": "090"})
+    assert list(decide(df, FILTER)) == ["duplicate", "", "duplicate", ""]
+
+
+def test_face_switch_ignores_faces_that_are_not_on_a_person():
+    df = frames({"face_pct": 20}, {"face_pct": 20, "face_on_person_pct": 20})
+    assert list(decide(df, FILTER)) == ["face", "face"]
+    assert list(decide(df, {**FILTER, "face_needs_person": True})) == ["", "face"]
+
+
+def test_frame_names_and_skip_ranges():
+    video = dict(video_id="09", upload_date="2019-08-05")
+    assert frame_name(video, 7) == "2019_v09_00007s.jpg"
+    assert frame_name(video, 7, 90) == "2019_v09_00007s_yaw090.jpg"
+    assert [in_ranges(s, [[10, 20]]) for s in (9, 10, 19, 20)] == [False, True, True, False]

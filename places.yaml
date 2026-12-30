@@ -110,7 +110,7 @@ places:
   - {place_id: rtp, name: Research Techno Plaza, aliases: [RTP], parent: null, status: checked, source: [osm]}
   - {place_id: simtech, name: Singapore Institute of Manufacturing Technology, aliases: [SIMTech], parent: null, status: checked, source: [osm]}
   - {place_id: ntuitive, name: NTUitive, aliases: [NTU Innovation Centre], parent: null, status: checked, source: [ntuitive, osm], ask: "This is the current site, 71 Nanyang Drive. The older Innovation Centre stood where Gaia is now. Which one does video 06 show?"}
-  - {place_id: exam_hall_c, name: Exam Hall C, aliases: [], parent: null, status: proposed, ask: "No online source found. Which building is it in (video 12, 16:54)?"}
+  - {place_id: exam_hall_c, name: Exam Hall C, aliases: [], parent: null, status: proposed, ask: "No online source found. Which building is it in (video 12, 16:54)? Video 01 at 5:43 shows a paper arrow, Hall C entrance, next to the Asian School of the Environment door."}
 
   # ---- Landmarks and outdoor ----
   - {place_id: nanyang_auditorium, name: Nanyang Auditorium, aliases: [], parent: null, status: checked, source: [osm]}

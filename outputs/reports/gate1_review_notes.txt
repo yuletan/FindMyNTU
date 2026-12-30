@@ -1,0 +1,24 @@
+Review by eye (Claude), at the current settings:
+
+50 random kept frames: 4 clear junk, 4 borderline. The limit is 5, so this counts as borderline.
+  clear:      01@342 (pillar), 11@468 (pillar), 17@345 (blurred pillar), 17@427 (bus fills the frame)
+  borderline: 09@7 and 09@14 yaw 270 (road only), 09@104 yaw 180 (very dark), 17@64 (soft, sign still readable)
+  More junk seen on the per-video sheets: 17@133 (desk computer), 17@201 and 17@203 (vending machine), 17@252 (blur).
+
+50 random rejected frames: 35 duplicates, 15 others.
+  Of the 15 others, 2 are usable and wrongly rejected: 09@140 yaw 180 and 11@214, both false faces.
+  Most of the 35 duplicates are good pictures too, but a near-identical frame was kept for each.
+
+All 48 "face" rejects were viewed with the detected box drawn: 38 boxes are on walls, pillars, paper or a street lamp.
+The other 10 boxes are on a person (some on hands or a masked head).
+
+Duplicate distance: 40 random pairs that 18 would merge and 8 does not (10 per video): all 40 show the same view.
+
+Why videos 01 and 11 fail the kept-share check: the camera never stops moving. The median hash distance between
+frames one second apart is 26 in video 01 and 30 in video 11 (a duplicate is 8 or less).
+
+Side effect of the proposal: video 09 drops to 8% kept, below the 10% floor. It is a 360 video that stands still in
+each scene, so most of its frames repeat. Videos 01 and 11 stay above the 70% ceiling even with the proposal.
+
+Not implemented yet: rejecting full-screen text, shoes and similar not-a-place frames. This is planned as a
+look at the kept frames by the vision model.
