@@ -1,8 +1,8 @@
 import pandas as pd
 import pytest
 
-from pipeline import checks, manifest
-from pipeline.common import load_chapters, load_places, load_videos
+from pipeline import checks, labelling, manifest
+from pipeline.common import load_chapters, load_config, load_places, load_videos
 from pipeline.extract import frame_name, in_ranges
 from pipeline.filtering import decide
 from pipeline.signs import find_room_codes, place_for_code
@@ -113,3 +113,56 @@ def test_frame_names_and_skip_ranges():
     assert frame_name(video, 7) == "2019_v09_00007s.jpg"
     assert frame_name(video, 7, 90) == "2019_v09_00007s_yaw090.jpg"
     assert [in_ranges(s, [[10, 20]]) for s in (9, 10, 19, 20)] == [False, True, True, False]
+
+
+# --- labelling -------------------------------------------------------------------------------------------------
+
+LABEL_CFG = {"propagate_max_sec": 60, "speech_window_sec": 10}
+
+
+def _timeline(why, cuts=(), t=(0, 100), **extra):
+    return {"cuts": list(cuts), "signs": [], "segments": [{"t": list(t), "place": "gaia", "why": why, "see": "x"}], **extra}
+
+
+def _source(sec, *args, **kw):
+    tl = _timeline(*args, **kw)
+    return labelling.label_source(sec, tl["segments"][0], tl, LABEL_CFG)
+
+
+def test_sign_is_high_only_while_it_is_visible_then_propagates_for_60_seconds():
+    why = [[[10, 12], "sign", "NBS"]]
+    assert [_source(s, why) for s in (11, 13, 72, 73)] == ["sign", "propagated", "propagated", None]
+
+
+def test_evidence_stops_at_a_cut_unless_chapter_or_whole_video():
+    assert _source(20, [[10, "sign", "NBS"]], cuts=[15.5]) is None
+    assert _source(15, [[10, "sign", "NBS"]], cuts=[15.5]) == "propagated"
+    assert _source(20, [[10, "chapter", "Gaia"]], cuts=[15.5]) == "chapter"
+    assert _source(20, [[10, "sign", "NBS"]], cuts=[15.5], whole_video="Gaia tour") == "propagated"
+
+
+def test_chapter_never_reaches_backwards_and_landmark_is_never_a_sign():
+    assert _source(9, [[10, "chapter", "Gaia"]]) is None
+    assert _source(10, [[10, "landmark", "library next door"]]) == "propagated"
+
+
+def test_problems_reports_gaps_missing_evidence_and_bad_places():
+    places = {"gaia": {"zones": ["interior"]}}
+    ok = _timeline([[30, "sign", "NBS"]], t=(0, 90))
+    assert labelling.problems("01", ok, places, LABEL_CFG, 90) == []
+    assert "no evidence" in labelling.problems("01", _timeline([[10, "sign", "NBS"]]), places, LABEL_CFG, 100)[0]
+    assert "ends at" in labelling.problems("01", ok, places, LABEL_CFG, 95)[0]
+    assert any("not in places" in p for p in labelling.problems("01", ok, {}, LABEL_CFG, 90))
+
+
+def test_blank_frame_is_unknown_whatever_the_segment_says():
+    tl = _timeline([[10, "sign", "NBS"]])
+    row = labelling.label_frame(10, "blank", tl["segments"][0], "01_s001", tl, LABEL_CFG)
+    assert (row["place_id"], row["label_source"], row["label_confidence"]) == ("unknown", "", "")
+
+
+@pytest.mark.parametrize("vid", ["01", "09", "11", "17"])
+def test_committed_timelines_follow_the_rules(vid):
+    tl = labelling.load_timeline(vid)
+    last = tl["segments"][-1]["t"][1]
+    assert labelling.problems(vid, tl, load_places(), load_config()["labelling"], last) == []

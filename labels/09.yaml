@@ -1,0 +1,13 @@
+# 360 video by NTU. Each time holds four views from one spot. The title names one building for the whole video.
+cuts: [42.27, 65.93, 87.57, 105.27, 122.37, 130.27, 138.10]
+whole_video: "360-degree VR video tour of The Hive at NTU Singapore (title); every caption card describes this building"
+signs: []
+segments:
+  - {t: [0, 3], place: unknown, why: [], see: black opening}
+  - {t: [4, 42], place: the_hive, zone: exterior, why: [[[15, 41], narration, "caption card THE HIVE"]], see: round towers and the road in front, note: views at yaw 180 and 270 face away from the building}
+  - {t: [43, 65], place: the_hive, zone: atrium, why: [[[47, 49], narration, "caption: Wifi access throughout The Hive"]], see: ground floor of the atrium with a cafe and shop}
+  - {t: [66, 87], place: the_hive, zone: classrooms, why: [[[69, 76], narration, "caption: flipped classroom learning, clustered seating"]], see: round-table classroom with screens}
+  - {t: [88, 105], place: the_hive, why: [[[90, 92], narration, "caption: rooftop garden, study spots"]], see: upper level with a rooftop garden}
+  - {t: [106, 138], place: the_hive, zone: library_outpost, why: [[108, narration, "caption: 24/7 library"], [[131, 135], landmark, "shelf label Course Reserves HSS / NBS"]], see: library shelves and seats}
+  - {t: [139, 149], place: the_hive, zone: exterior, why: [[[131, 135], landmark, "shelf label Course Reserves HSS / NBS, one shot earlier"]], see: round towers at night}
+  - {t: [150, 157], place: unknown, why: [], see: white end card}

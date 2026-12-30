@@ -1,0 +1,32 @@
+# The title names one building for the whole video, and its chapters are that building's floors.
+cuts: []   # not needed: the title names one building for every shot, see whole_video
+whole_video: "FULL Tour Asia's Largest Wooden Building - Gaia @ NTU Singapore (title); chapters are its levels 1 to 6"
+signs:
+  - [33, 36, direction, "NBS office directory"]
+  - [196, 206, here, "Level 1 floor sign and directory"]
+  - [249, 250, direction, "LECTURE HALL 3 Level 2"]
+  - [268, 270, here, "Level 2 floor sign and directory"]
+  - [484, 484, here, "4, STAIR 05, 1 THRU 6"]
+  - [542, 542, here, "Level 4 lift lobby sign"]
+segments:
+  - {t: [0, 20], place: gaia, zone: exterior, why: [[0, sign, Nanyang Business School on the building], [[16, 17], sign, NBS / Nanyang Business School on the lawn wall]], see: long timber and white facade, note: 3-7 s pan across the road from the same spot}
+  - {t: [21, 23], place: unknown, why: [], see: selfie with a subscribe graphic}
+  - {t: [24, 82], place: gaia, zone: interior, level: "1", level_at: [24], level_why: chapter Level 1, why: [[24, chapter, Level 1], [[31, 32], sign, Nanyang Business School on the lobby wall]], see: timber lobby with slatted seating pods}
+  - {t: [83, 135], place: gaia, zone: interior, why: [[83, sign, NBS Locker Room]], see: study areas with slatted screens}
+  - {t: [136, 194], place: gaia, zone: interior, level: "1", level_at: [196], level_why: floor sign 1 at 196-206 s, why: [[[196, 206], sign, Level 1 floor sign with the Nanyang Business School directory]], see: "meeting lounge, study seats and seminar rooms"}
+  - {t: [195, 217], place: gaia, zone: interior, level: "1", level_at: [196, 206], level_why: floor sign 1 at 196-206 s, why: [[[196, 206], sign, Level 1 floor sign with the Nanyang Business School directory], [217, sign, HEY! INSIDE GAIA poster rack]], see: floor directory and resource lounge}
+  - {t: [218, 244], place: gaia, zone: interior, level: "1", level_at: [206], level_why: floor sign 1 at 196-206 s, why: [[217, sign, HEY! INSIDE GAIA poster rack]], see: cafeteria seating and the main stairs}
+  - {t: [245, 297], place: gaia, zone: interior, level: "2", level_at: [245, 270], level_why: chapter Level 2 and floor sign 2 at 268-270 s, why: [[245, chapter, Level 2], [260, sign, NBS Graduate Studies Career Development Office], [264, sign, NBS Graduate Studies Career Development Office], [[295, 296], sign, NBS Undergraduate Programmes Office]], see: "corridor with offices, seminar room and breakout rooms"}
+  - {t: [298, 356], place: gaia, zone: interior, level: "2", level_at: [296], level_why: office at 296 s is on the Level 2 directory, why: [[[295, 296], sign, NBS Undergraduate Programmes Office]], see: "lecture theatre, computing room and an outdoor platform"}
+  - {t: [357, 401], place: gaia, zone: interior, why: [[402, narration, "on-screen: 3rd floor!"]], see: "drinks table, pantry and corridor with a screen"}
+  - {t: [402, 470], place: gaia, zone: interior, level: "3", level_at: [402, 410], level_why: "on-screen text 3rd floor! and chapter Level 3", why: [[[402, 407], narration, "on-screen: 3rd floor!"], [410, chapter, Level 3], [462, sign, NBS Marketing]], see: "stairs, open corridors and the study terrace"}
+  - {t: [471, 477], place: gaia, zone: interior, why: [[462, sign, NBS Marketing]], see: corridor}
+  - {t: [478, 493], place: gaia, zone: interior, level: "4", level_at: [484], level_why: stair sign 4 at 484 s, why: [[[478, 484], narration, "on-screen: 4th floor"], [482, chapter, Level 4], [488, sign, Centre for Business Sustainability]], see: red stairwell and an office corridor}
+  - {t: [494, 530], place: gaia, level: "4", level_at: [484], level_why: stair sign 4 at 484 s, why: [[488, sign, Centre for Business Sustainability]], see: open terrace with curved benches}
+  - {t: [531, 548], place: gaia, zone: interior, level: "4", level_at: [542], level_why: floor sign 4 at 542 s, why: [[488, sign, Centre for Business Sustainability], [548, sign, "LIFT NO. ABS-SL-1"]], see: office corridor and green lift lobby}
+  - {t: [549, 577], place: gaia, level: "5", level_at: [549], level_why: chapter Level 5, why: [[549, chapter, Level 5]], see: open upper terrace with curved benches}
+  - {t: [578, 582], place: gaia, zone: interior, level: "5", level_at: [579], level_why: door plate ABS-05-085, why: [[579, sign, ABS-05-085]], see: office corridor and blue stairwell}
+  - {t: [583, 640], place: gaia, level: "6", level_at: [583, 609], level_why: "on-screen text 6th floor, chapter Level 6, door plate ABS-06-121", why: [[[583, 587], narration, "on-screen: highest floor, 6th floor"], [609, sign, ABS-06-121]], see: top-floor corridor and roof terraces}
+  - {t: [641, 661], place: gaia, level: "6", level_at: [609], level_why: door plate ABS-06-121 at 609 s and same view as 636-640 s, why: [[609, sign, ABS-06-121], [[641, 645], match, same view as 639-640 s], [655, match, same view as 636-637 s]], see: looking down on the bench terrace}
+  - {t: [662, 695], place: gaia, why: [[609, sign, ABS-06-121], [674, match, same view as 508 s]], see: bench terrace between the timber wings, note: several floors look alike so no level is given}
+  - {t: [696, 701], place: unknown, why: [], see: end card}

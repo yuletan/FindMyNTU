@@ -1,0 +1,61 @@
+# Hand-reviewed timeline of video 01. Times are whole seconds, both ends included.
+# why: [when, kind, text]. kind = sign (a `here` sign), chapter, narration (speech or on-screen text about this spot),
+#      landmark (something known to belong here or next door, in view: weaker than a sign),
+#      match (the same view appears elsewhere in this video, where it has its own evidence).
+# signs: other signs. `direction` never proves a place; `other` names something that is not the labelled place.
+# level_at: times of the evidence for the level.
+cuts: [2.10, 3.79, 6.07, 8.89, 10.51, 12.16, 14.12, 15.22, 15.77, 290.11, 377.24, 379.13, 380.68, 390.59, 392.51, 403.99, 475.32, 489.44, 522.57, 709.14, 722.47, 736.09, 783.27, 793.34, 831.13, 834.27, 899.30, 952.55, 969.65]
+signs:
+  - [203, 203, direction, "THE ARC / AIA CANOPY"]
+  - [208, 208, direction, "AIA CANOPY"]
+  - [217, 218, direction, "NORTH SPINE PLAZA L1 DIRECTORY"]
+  - [329, 329, direction, "AUDITORIUM / ADMIN BUILDING"]
+  - [337, 341, other, "Earth Observatory of Singapore / Asian School of the Environment"]
+  - [343, 344, direction, "HALL C ENTRANCE"]
+  - [362, 371, direction, "LT19A"]
+  - [391, 392, direction, "DIRECTORY: Administration Building, Academic Complex South, ..."]
+  - [402, 403, direction, "HALL A / HALL B ENTRANCE"]
+  - [437, 437, direction, "South Academic Complex TR 88-96"]
+  - [574, 577, direction, "@South Spine (poster)"]
+segments:
+  - {t: [0, 2], place: the_hive, zone: exterior, why: [[[0, 2], match, same view as 835-836 s]], see: preview shot of the round towers from the road}
+  - {t: [3, 8], place: the_hive, zone: atrium, why: [[3, match, same view as 763 s], [[4, 6], match, same view as 766 s], [[7, 8], match, same view as 777-779 s]], see: preview shots of curved balconies around the atrium}
+  - {t: [9, 10], place: north_spine, zone: retail, why: [[[9, 10], match, same view as 17-19 s]], see: preview shot of the roofed plaza with shops on both sides}
+  - {t: [11, 14], place: north_spine, zone: mcdonalds, why: [[[11, 12], match, same view as 115-117 s], [[13, 14], match, same view as 178-179 s]], see: preview shots of the green-chair dining hall}
+  - {t: [15, 15], place: unknown, suggest: gaia, why: [], see: wooden hall with tables, note: "same view as 951-952 s, which itself has no evidence within 60 s"}
+  - {t: [16, 16], place: unknown, why: [], see: transition graphic}
+  - {t: [17, 48], place: north_spine, zone: retail, why: [[17, chapter, North Spine Retail Area], [34, sign, shop unit number NS3-01-21]], see: roofed plaza with shops and tall white columns}
+  - {t: [49, 63], place: north_spine, why: [[17, chapter, North Spine Retail Area], [[56, 60], landmark, LEE WEE NAM LIBRARY on the neighbouring building]], see: green carpeted event space under the roof}
+  - {t: [64, 94], place: north_spine, zone: retail, why: [[17, chapter, North Spine Retail Area], [[56, 60], landmark, LEE WEE NAM LIBRARY on the neighbouring building]], see: indoor shop corridor with striped floor}
+  - {t: [95, 152], place: north_spine, zone: mcdonalds, why: [[95, chapter, "McDonald's & Eateries"]], see: "large dining hall with green chairs and food counters"}
+  - {t: [153, 173], place: north_spine, why: [[95, chapter, "McDonald's & Eateries"], [[169, 175], landmark, "McDonald's sign, the shop this chapter is named after"]], see: open courtyard with outdoor tables beside the dining hall}
+  - {t: [174, 197], place: north_spine, zone: mcdonalds, why: [[[169, 175], landmark, "McDonald's sign, the shop this chapter is named after"]], see: dining hall with green chairs and a section under repair}
+  - {t: [198, 225], place: north_spine, zone: retail, why: [[[169, 175], landmark, "McDonald's sign, the shop this chapter is named after"], [[233, 234], landmark, LEE WEE NAM LIBRARY on the neighbouring building]], see: shop corridor with a yellow wall and a floor directory}
+  - {t: [226, 250], place: north_spine, why: [[[233, 234], landmark, LEE WEE NAM LIBRARY on the neighbouring building]], see: green carpeted event space and the spiral stairs up}
+  - {t: [251, 290], place: north_spine, why: [[[251, 252], landmark, LEE WEE NAM LIBRARY on the neighbouring building], [[282, 286], landmark, LEE WEE NAM LIBRARY on the neighbouring building]], see: upper wooden deck under the roof with climbing plants}
+  - {t: [291, 325], place: north_spine, zone: retail, why: [[[291, 306], landmark, "shops already passed in this chapter (Gelare, Pasta Express)"]], see: shop corridor with striped floor}
+  - {t: [326, 386], place: north_spine, why: [[326, chapter, North Spine]], see: glass-door corridor then a covered walkway beside a car park}
+  - {t: [387, 392], place: unknown, suggest: north_spine, why: [], see: view of trees from the car park walkway and a directory board, note: over 60 s since the last evidence}
+  - {t: [393, 403], place: north_spine, suggest: tan_chin_tuan_lt, why: [[393, chapter, Tan Chin Tuan LT (part of North Spine)]], see: covered walkway with bougainvillea, note: no lecture theatre is visible so only the parent building is labelled}
+  - {t: [404, 435], place: north_spine, suggest: tan_chin_tuan_lt, why: [[393, chapter, Tan Chin Tuan LT (part of North Spine)]], see: cafe and bench area with painted pillars, note: no lecture theatre is visible so only the parent building is labelled}
+  - {t: [436, 454], place: south_spine, why: [[436, chapter, South Academic Block]], see: brick-floor corridor}
+  - {t: [455, 465], place: cavr, why: [[455, chapter, Centre for Augmented and Virtual Reality], [[461, 463], sign, AUGMENTED AND ... beside the entrance]], see: green glass frontage and entrance door}
+  - {t: [466, 489], place: south_spine, why: [[455, chapter, Centre for Augmented and Virtual Reality (part of South Spine)]], see: brick-floor corridor after the centre}
+  - {t: [490, 522], place: south_spine, level: "1", level_at: [499], level_why: door plaque SS2-01-13, why: [[499, sign, "SS TR+92, Tutorial Room SS2-01-13"], [519, sign, SS TR+96]], see: curved white corridor with tutorial room doors}
+  - {t: [523, 551], place: south_spine, why: [[[523, 524], sign, "LIFT NO.: SS3-4"], [[540, 543], sign, "LIFT NO.: SS3-4"]], see: lift doors and the inside of a lift}
+  - {t: [552, 575], place: south_spine, level: B3, level_at: [551], level_why: LEVEL B3 sign at 551 s on leaving the lift, why: [[[540, 543], sign, "LIFT NO.: SS3-4"]], see: brick walkway beside a car park}
+  - {t: [576, 623], place: south_spine, zone: food_court, why: [[576, chapter, South Spine Food Court], [593, sign, Fine Food @South Spine], [[618, 621], sign, Fine Food @South Spine]], see: food court with stalls and seating}
+  - {t: [624, 656], place: south_spine, zone: food_court, why: [[[618, 621], sign, Fine Food @South Spine]], see: outdoor blue seating beside the food court}
+  - {t: [657, 658], place: unknown, why: [], see: round towers seen from the edge of the food court seating, note: filmed from South Spine but the picture shows the Hive}
+  - {t: [659, 689], place: the_hive, zone: exterior, why: [[659, chapter, The Hive Exterior]], see: round towers seen from the road and the covered walkway}
+  - {t: [690, 709], place: the_hive, zone: atrium, why: [[690, chapter, The Hive Interior]], see: atrium with curved balconies}
+  - {t: [710, 769], place: the_hive, zone: classrooms, why: [[710, chapter, The Hive Classrooms], [715, sign, LHS TR+], [722, sign, LHS TR+], [726, sign, LHS TR+]], see: "classroom doors, balcony corridor and stairwell"}
+  - {t: [770, 783], place: the_hive, zone: atrium, why: [[[770, 783], match, same view as 766-769 s]], see: atrium seen from a balcony}
+  - {t: [784, 809], place: the_hive, zone: ground_floor, why: [[784, chapter, The Hive Ground Floor]], see: ground floor under the towers}
+  - {t: [810, 843], place: the_hive, zone: exterior, why: [[784, chapter, The Hive Ground Floor]], see: paved forecourt and the towers from outside}
+  - {t: [844, 856], place: gaia, zone: exterior, why: [[844, chapter, Gaia]], see: covered link outside a timber building with views back to the round towers}
+  - {t: [857, 904], place: gaia, zone: interior, why: [[844, chapter, Gaia]], see: timber corridors and open study areas}
+  - {t: [905, 1018], place: unknown, suggest: gaia, why: [], see: timber corridors and hall and seminar room doors, note: same chapter but over 60 s since the last evidence}
+  - {t: [1019, 1031], place: bus_stop_academic_bldg_sth, why: [[1019, chapter, Wooden Bus Stop]], see: timber bus stop beside a road}
+  - {t: [1032, 1032], place: unknown, why: [], see: transition flash}
+  - {t: [1033, 1047], place: the_hive, zone: exterior, why: [[[1033, 1047], match, same view as 835-836 s]], see: closing still of the round towers from the road}

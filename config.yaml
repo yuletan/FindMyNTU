@@ -4,12 +4,15 @@ pipeline_version: "0.1.0"
 
 paths:
   raw_videos: raw_videos
-  frames: data/frames
-  dataset: data/labeled_ntu_dataset
+  frames: data/frames                              # kept frames
+  rejected: data/rejected                          # rejected frames, labelled as well
+  dataset: data/labeled_ntu_dataset                # folder view, kept frames only
+  dataset_all: data/labeled_ntu_dataset_all        # folder view, kept and rejected frames
   transcripts: data/transcripts
   contact_sheets: data/contact_sheets
   models: data/models
-  manifest: outputs/metadata_manifest.csv
+  manifest: outputs/metadata_manifest.csv          # kept frames only
+  manifest_all: outputs/metadata_manifest_all.csv  # kept and rejected frames
   segments: outputs/segments.csv
   reports: outputs/reports
 
@@ -28,11 +31,11 @@ views_360:
 filter:
   blur_percentile: 20          # starting point, applied per video
   max_face_pct: 10             # any single face
-  face_needs_person: false     # true: ignore "faces" that are not on a detected person. Proposed at Gate 1
+  face_needs_person: true      # ignore "faces" that are not on a detected person. Approved at Gate 1
   max_person_pct: 35           # all people together
   person_score_min: 0.35
-  phash_max_distance: 8        # against the last KEPT frame; initial value, review at Gate 1
-  # Initial values below are not in the spec. Review at Gate 1.
+  phash_max_distance: 18       # against the last KEPT frame. Raised from 8, approved at Gate 1
+  # Values below are not in the spec. Approved at Gate 1.
   blur_effect_max: 0.45        # a frame is blurred only if this and the percentile agree (0 sharp, 1 blurred)
   black_max_luma: 16           # mean brightness, 0 to 255
   flat_max_contrast: 8         # standard deviation of brightness
@@ -53,3 +56,4 @@ checks:
   unknown_share_min: 0.05
 
 dry_run_videos: ["01", "09", "11", "17"]
+test_videos: ["17"]     # split is by video, never by frame. Provisional until all 24 videos are in
