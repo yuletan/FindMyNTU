@@ -3,7 +3,7 @@ import pytest
 
 from pipeline import checks, manifest
 from pipeline.common import load_chapters, load_places, load_videos
-from pipeline.signs import find_room_codes
+from pipeline.signs import find_room_codes, place_for_code
 
 
 @pytest.mark.parametrize("text,codes", [
@@ -11,10 +11,21 @@ from pipeline.signs import find_room_codes
     ("LHS-TR+15", ["LHS", "TR+15"]),
     ("Room N3-02c-98", ["N3-02C-98"]),
     ("S4.1-B3-01", ["S4.1-B3-01"]),
+    ("SS3-B2-10 NS3-03-01", ["SS3-B2-10", "NS3-03-01"]),
+    ("ABN-B4b-10 LHS-01-03", ["ABN-B4B-10", "LHS-01-03"]),
     ("RESULT2 SALT12 ALHS N3-1234 HN3-02", []),
 ])
 def test_room_codes_match_whole_tokens(text, codes):
     assert find_room_codes(text) == codes
+
+
+@pytest.mark.parametrize("code,place", [
+    ("N3-02C-98", "north_spine"), ("N1.2-B3-01", "cceb"), ("N1-01A-29", "north_spine"),
+    ("SS3-B2-10", "lee_kong_chian_lt"), ("SS3-B2-11", "south_spine"), ("S2.1-B2-05", "south_spine"),
+    ("LHS-01-03", "the_hive"), ("ABS-02-01", "gaia"), ("ABN-B4B-10", None), ("LT19A", None),
+])
+def test_place_for_code(code, place):
+    assert place_for_code(code, load_places()) == place
 
 
 def test_project_files_load():

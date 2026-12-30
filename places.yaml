@@ -1,9 +1,29 @@
 # Place list. Every label must use a place_id from this file, or `unknown`.
 #
 # status: seed      = given in the pipeline spec
-#         proposed  = drafted from chapter titles, waiting for user approval
-# parent: null means none, or not confirmed yet (see `ask`).
-# zones and levels are only those named by a chapter or narration. Nothing is added from a model's guess.
+#         confirmed = confirmed by the user
+#         checked   = found in an online source (see `source`), not yet approved by the user
+#         proposed  = from a chapter title only; details not confirmed (see `ask`)
+# parent: null means it stands alone, or its parent is not confirmed (see `ask`).
+# blocks: room-code prefixes that belong to the place. The longest match wins.
+#         A block code proves the building, not which school uses it.
+# zones and levels are only those named by a chapter, narration or source. Nothing is added from a model's guess.
+#
+# Sources
+#   osm      OpenStreetMap, read 2026-12-30 (community map, not official)
+#   lta      LTA bus stop list via busrouter.sg
+#   st2025   https://www3.ntu.edu.sg/corpcomms2/Documents/2025/08_Aug/ST_250823_A16_nbs.pdf
+#   art      https://ntu.edu.sg/life-at-ntu/museum/campus-art-trail
+#   canopy   https://ntu.edu.sg/news/detail/aia-singapore-gifts-sgd1.75-million-for-student-bursaries-and-activities
+#   uob      https://en.wikipedia.org/wiki/UOB_Innovation_Hub
+#   cavr     https://www.ntu.edu.sg/cavr/about-us/contact-us
+#   physics  https://event.ntu.edu.sg/ntu-physics-challenge-2026/pages/locat
+#   shhk     https://www.ntu.edu.sg/soh/news-events/news/detail/-cohass-building-renamed-singapore-hokkien-huay-kuan-(shhk)-building
+#   cceb     https://www.ntu.edu.sg/cceb/contact-information
+#   cee      https://www.ntu.edu.sg/cee/about-us/contact-us
+#   eee      https://www.ntu.edu.sg/eee/about-us/contact-us
+#   ccds     https://www.ntu.edu.sg/computing/contact-us/general-office
+#   ntuitive https://blogs.ntu.edu.sg/admcareers/companies/company/?id=co80
 
 places:
   # ---- Pilot buildings ----
@@ -13,17 +33,21 @@ places:
     parent: null
     pilot: true
     status: seed
-    levels: ["1", "2", "3", "4", "5", "6", "7", "8"]   # video 17 narration: "eight levels"
+    source: [uob, art, osm]                            # renamed UOB Innovation Hub in March 2026
+    blocks: [LHS]
+    levels: ["1", "2", "3", "4", "5", "6", "7", "8"]   # video 17 narration: "eight levels". Basements also exist.
     zones: [exterior, ground_floor, atrium, classrooms, library_outpost, comms_cube]
 
   - place_id: gaia
     name: Gaia
-    aliases: []
+    aliases: [Wee Cho Yaw Plaza, Academic Building South, ABS]
     parent: null
     pilot: true
     status: seed
+    source: [st2025, osm]                              # same building; renamed Wee Cho Yaw Plaza on 2025-08-22
+    blocks: [ABS]
     levels: ["1", "2", "3", "4", "5", "6"]             # video 11 chapters
-    zones: [exterior]
+    zones: [exterior, interior]
 
   - place_id: north_spine
     name: North Spine
@@ -31,9 +55,10 @@ places:
     parent: null
     pilot: true
     status: seed
+    source: [osm, art]
+    blocks: [NS, N1, N2, N3, N4]
     levels: []
-    zones: [plaza, retail, food_court, mcdonalds, supermarket, booklink, canopy_stage, aia_canopy]
-    ask: Are Canopy Stage (video 04) and AIA Canopy (videos 03, 06) the same spot?
+    zones: [plaza, retail, food_court, mcdonalds, supermarket, booklink, aia_canopy]   # aia_canopy was called Canopy Stage before 2023 (canopy)
 
   # ---- Other seed places ----
   - place_id: the_arc
@@ -41,67 +66,78 @@ places:
     aliases: [Learning Hub North, LHN]
     parent: null
     status: seed
-    levels: []
+    source: [osm, art]
+    blocks: [LHN]
+    levels: ["1", "2", "3", "4", "5", "6"]             # art: six storeys
     zones: []
 
   - place_id: south_spine
     name: South Spine
-    aliases: []
+    aliases: [South Academic Block]                    # alias confirmed by the user (video 01, 07:16)
     parent: null
     status: seed
+    source: [osm]
+    blocks: [SS, S1, S2, S3, S4]
     levels: []
     zones: [food_court, study_areas]
 
   - place_id: lwn_library
     name: Lee Wee Nam Library
     aliases: [Lee Wee Nam Lib, 李伟南图书馆]
-    parent: north_spine                                # video 17 chapter: "in north spine"
+    parent: north_spine                                # block NS3, level 3 and up
     status: seed
+    source: [osm]
     levels: []
     zones: []
 
-  # ---- Proposed: teaching and research buildings ----
-  - {place_id: tan_chin_tuan_lt, name: Tan Chin Tuan Lecture Theatre, aliases: [TCT-LT], parent: null, status: proposed, ask: "Parent building: North Spine, South Spine or neither?"}
-  - {place_id: lee_kong_chian_lt, name: Lee Kong Chian Lecture Theatre, aliases: [LKC-LT], parent: null, status: proposed, ask: "Parent building?"}
-  - {place_id: south_academic_block, name: South Academic Block, aliases: [], parent: null, status: proposed, ask: "Same as South Spine?"}
-  - {place_id: cavr, name: Centre for Augmented and Virtual Reality, aliases: [], parent: null, status: proposed, ask: "Parent building?"}
-  - {place_id: spms, name: School of Physical and Mathematical Sciences, aliases: [SPMS, MAS Atrium], parent: null, status: proposed, zones: [lobby, mas_atrium, lecture_theatres, tutorial_rooms, physics_labs, chemistry_labs, fine_food]}
-  - {place_id: exam_hall_c, name: Exam Hall C, aliases: [], parent: null, status: proposed}
-  - {place_id: eee, name: School of Electrical and Electronic Engineering, aliases: [EEE], parent: null, status: proposed, ask: "Separate place, or a zone of South Spine?"}
-  - {place_id: cee, name: School of Civil and Environmental Engineering, aliases: [CEE], parent: null, status: proposed, ask: "Separate place, or a zone of North Spine?"}
-  - {place_id: computer_science, name: Computer Science and Engineering, aliases: [CSE, School of Computer Science and Engineering], parent: null, status: proposed, ask: "Separate place, or a zone of North Spine?"}
-  - {place_id: cceb, name: "School of Chemistry, Chemical Engineering and Biotechnology", aliases: [CCEB, Chemical and Biomedical Engineering Building], parent: null, status: proposed, ask: "Is the 2022 'Chemical and Biomedical Engineering Building' the same building?"}
-  - {place_id: sbs, name: School of Biological Sciences, aliases: [SBS], parent: null, status: proposed}
-  - {place_id: experimental_medicine, name: Experimental Medicine Building, aliases: [Experimental Medical Building, Lee Kong Chian School of Medicine, LKCMedicine], parent: null, status: proposed}
-  - {place_id: adm, name: "School of Art, Design and Media", aliases: [ADM], parent: null, status: proposed}
-  - {place_id: wkwsci, name: Wee Kim Wee School of Communication and Information, aliases: [WKWSCI, WKW], parent: null, status: proposed}
-  - {place_id: shhk, name: SHHK Building, aliases: [SHHK, HASS, "School of Humanities, Arts and Social Sciences"], parent: null, status: proposed, ask: "Does 'School of Social Sciences' (video 02) belong here?"}
-  - {place_id: nie, name: National Institute of Education, aliases: [NIE], parent: null, status: proposed}
-  - {place_id: rtp, name: Research Techno Plaza, aliases: [RTP], parent: null, status: proposed}
-  - {place_id: simtech, name: Singapore Institute of Manufacturing Technology, aliases: [SIMTech], parent: null, status: proposed}
-  - {place_id: ntuitive, name: NTUitive, aliases: [], parent: null, status: proposed}
+  # ---- Inside or part of a spine ----
+  - {place_id: tan_chin_tuan_lt, name: Tan Chin Tuan Lecture Theatre, aliases: [TCT-LT, 陈振传讲堂], parent: north_spine, status: confirmed, source: [osm]}
+  - {place_id: lee_kong_chian_lt, name: Lee Kong Chian Lecture Theatre, aliases: [LKC-LT], parent: south_spine, status: checked, source: [physics], blocks: [SS3-B2-10]}
+  - {place_id: cavr, name: Centre for Augmented and Virtual Reality, aliases: [], parent: south_spine, status: checked, source: [cavr], blocks: [SS1-01-03, SS1-01-04]}
+  - {place_id: eee, name: School of Electrical and Electronic Engineering, aliases: [EEE], parent: south_spine, status: checked, source: [eee, osm]}
+  - {place_id: cee, name: School of Civil and Environmental Engineering, aliases: [CEE], parent: north_spine, status: checked, source: [cee, osm]}
+  - {place_id: computer_science, name: Computer Science and Engineering, aliases: [CSE, School of Computer Science and Engineering, College of Computing and Data Science, CCDS], parent: north_spine, status: checked, source: [ccds, osm], ask: "The office moved to block S3 (South Spine). Older videos are assumed to show block N4."}
 
-  # ---- Proposed: landmarks and outdoor ----
-  - {place_id: nanyang_auditorium, name: Nanyang Auditorium, aliases: [], parent: null, status: proposed}
-  - {place_id: admin_building, name: Administration Building, aliases: [], parent: null, status: proposed}
-  - {place_id: chinese_heritage_centre, name: Chinese Heritage Centre, aliases: [华裔馆], parent: null, status: proposed, zones: [lawn]}
-  - {place_id: yunnan_garden, name: Yunnan Garden, aliases: [Yunan Garden, 云南园], parent: null, status: proposed, zones: [entrance, koi_pond, waterfall]}
-  - {place_id: nanyang_lake, name: Nanyang Lake, aliases: [Yunan Lake, 南洋湖], parent: null, status: proposed, zones: [pavilion]}
-  - {place_id: wee_cho_yaw_plaza, name: Wee Cho Yaw Plaza, aliases: [], parent: null, status: proposed, zones: [exterior, interior]}
-  - {place_id: wooden_bus_stop, name: Wooden Bus Stop, aliases: [], parent: null, status: proposed, ask: "Official bus stop name (video 01, 16:59, just after Gaia)?"}
+  # ---- Separate teaching and research buildings ----
+  - {place_id: spms, name: School of Physical and Mathematical Sciences, aliases: [SPMS, MAS Atrium], parent: null, status: checked, source: [osm], zones: [lobby, mas_atrium, lecture_theatres, tutorial_rooms, physics_labs, chemistry_labs, fine_food], ask: "Is Fine Food (video 12) inside SPMS?"}
+  - {place_id: cceb, name: "School of Chemistry, Chemical Engineering and Biotechnology", aliases: [CCEB, SCBE, Chemical and Biomedical Engineering Building], parent: null, status: checked, source: [cceb, osm], blocks: [N1.2, N1.3], ask: "The school also has a site at 21 Nanyang Link, beside SPMS. This entry means blocks N1.2 and N1.3 only."}
+  - {place_id: sbs, name: School of Biological Sciences, aliases: [SBS], parent: null, status: checked, source: [osm]}
+  - {place_id: experimental_medicine, name: Experimental Medicine Building, aliases: [Experimental Medical Building, Lee Kong Chian School of Medicine, LKCMedicine], parent: null, status: checked, source: [osm]}
+  - {place_id: adm, name: "School of Art, Design and Media", aliases: [ADM], parent: null, status: checked, source: [osm, lta]}
+  - {place_id: wkwsci, name: Wee Kim Wee School of Communication and Information, aliases: [WKWSCI, WKW], parent: null, status: checked, source: [osm, lta]}
+  - {place_id: shhk, name: Singapore Hokkien Huay Kuan Building, aliases: [SHHK, SHHK Building, HASS, CoHASS Building, "School of Humanities, Arts and Social Sciences", School of Social Sciences, School of Humanities], parent: null, status: checked, source: [shhk, osm]}
+  - {place_id: nie, name: National Institute of Education, aliases: [NIE], parent: null, status: checked, source: [osm]}
+  - {place_id: rtp, name: Research Techno Plaza, aliases: [RTP], parent: null, status: checked, source: [osm]}
+  - {place_id: simtech, name: Singapore Institute of Manufacturing Technology, aliases: [SIMTech], parent: null, status: checked, source: [osm]}
+  - {place_id: ntuitive, name: NTUitive, aliases: [NTU Innovation Centre], parent: null, status: checked, source: [ntuitive, osm], ask: "This is the current site, 71 Nanyang Drive. The older Innovation Centre stood where Gaia is now. Which one does video 06 show?"}
+  - {place_id: exam_hall_c, name: Exam Hall C, aliases: [], parent: null, status: proposed, ask: "No online source found. Which building is it in (video 12, 16:54)?"}
 
-  # ---- Proposed: halls ----
-  - {place_id: hall_1, name: Hall of Residence 1, aliases: [Hall 1], parent: null, status: proposed}
-  - {place_id: hall_2, name: Hall of Residence 2, aliases: [Hall 2], parent: null, status: proposed}
-  - {place_id: hall_6, name: Hall of Residence 6, aliases: [Hall 6], parent: null, status: proposed}
-  - {place_id: hall_7, name: Hall of Residence 7, aliases: [Hall 7], parent: null, status: proposed}
-  - {place_id: north_hill, name: North Hill, aliases: [Binjai Hall, Tanjong Hall, Banyan Hall], parent: null, status: proposed}
+  # ---- Landmarks and outdoor ----
+  - {place_id: nanyang_auditorium, name: Nanyang Auditorium, aliases: [], parent: null, status: checked, source: [osm]}
+  - {place_id: admin_building, name: Administration Building, aliases: [], parent: null, status: checked, source: [osm]}
+  - {place_id: chinese_heritage_centre, name: Chinese Heritage Centre, aliases: [华裔馆], parent: null, status: checked, source: [osm], zones: [lawn]}
+  - {place_id: yunnan_garden, name: Yunnan Garden, aliases: [Yunan Garden, 云南园], parent: null, status: checked, source: [osm], zones: [entrance, koi_pond, waterfall]}
+  - {place_id: nanyang_lake, name: Nanyang Lake, aliases: [Yunan Lake, 南大湖, 南洋湖], parent: null, status: checked, source: [osm], zones: [pavilion]}
+  - {place_id: bus_stop_academic_bldg_sth, name: Academic Building South bus stop, aliases: [Academic Bldg Sth, Wooden Bus Stop], parent: null, status: confirmed, source: [lta, osm]}   # stop 27251, outside Gaia
+
+  # ---- Halls ----
+  - {place_id: hall_1, name: Hall of Residence 1, aliases: [Hall 1], parent: null, status: checked, source: [lta]}
+  - {place_id: hall_2, name: Hall of Residence 2, aliases: [Hall 2], parent: null, status: checked, source: [lta]}
+  - {place_id: hall_6, name: Hall of Residence 6, aliases: [Hall 6], parent: null, status: checked, source: [lta]}
+  - {place_id: hall_7, name: Hall of Residence 7, aliases: [Hall 7], parent: null, status: checked, source: [osm]}
+  - {place_id: north_hill, name: North Hill, aliases: [Binjai Hall, Tanjong Hall, Banyan Hall], parent: null, status: checked, source: [osm]}
 
 # Names that must not be turned into a place_id automatically.
 ambiguous_names:
   - names: [Nanyang Business School, NBS, 南洋商学院]
-    rule: Gaia only if the footage is recent enough and the building looks like Gaia. The 2020 video 04 predates it.
+    rule: Gaia only if the footage is recent enough and the building looks like Gaia. Gaia opened in May 2023, so videos 04 to 09, 12 and 17 cannot show it finished.
+  - names: [South Academic Block, Academic Building South]
+    rule: Nearly the same words, different buildings. South Academic Block is a video title for South Spine. Academic Building South is the official name of Gaia. Match the full name exactly, never fuzzily.
+  - names: [Academic Building North, ABN]
+    rule: A separate building at 61 Nanyang Drive. Not in the list yet; propose it if a sign shows it.
   - names: [Learning Hub, 学习中心]
     rule: Could be The Hive or The Arc. Needs North/South or a matching picture.
   - names: [canteen, food court, 食堂]
     rule: Exists in several buildings. Needs the building first.
+  - names: [McDonald's, Booklink, Chicha San Chen, LiHO]
+    rule: Shops move between buildings over the years. A shop sign alone never proves the building.
