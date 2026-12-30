@@ -16,6 +16,7 @@
 #   art      https://ntu.edu.sg/life-at-ntu/museum/campus-art-trail
 #   canopy   https://ntu.edu.sg/news/detail/aia-singapore-gifts-sgd1.75-million-for-student-bursaries-and-activities
 #   uob      https://en.wikipedia.org/wiki/UOB_Innovation_Hub
+#   exams    https://www.ntulinks.com/exams (not an NTU site; agrees with the signs and speech in videos 01 and 12)
 #   cavr     https://www.ntu.edu.sg/cavr/about-us/contact-us
 #   physics  https://event.ntu.edu.sg/ntu-physics-challenge-2026/pages/locat
 #   shhk     https://www.ntu.edu.sg/soh/news-events/news/detail/-cohass-building-renamed-singapore-hokkien-huay-kuan-(shhk)-building
@@ -79,7 +80,7 @@ places:
     source: [osm]
     blocks: [SS, S1, S2, S3, S4]
     levels: []
-    zones: [food_court, study_areas]
+    zones: [food_court, study_areas]   # Fine Food is the food_court: video 12 at 13:40 and video 01 at 9:43 show the same hall
 
   - place_id: lwn_library
     name: Lee Wee Nam Library
@@ -99,7 +100,7 @@ places:
   - {place_id: computer_science, name: Computer Science and Engineering, aliases: [CSE, School of Computer Science and Engineering, College of Computing and Data Science, CCDS], parent: north_spine, status: checked, source: [ccds, osm], ask: "The office moved to block S3 (South Spine). Older videos are assumed to show block N4."}
 
   # ---- Separate teaching and research buildings ----
-  - {place_id: spms, name: School of Physical and Mathematical Sciences, aliases: [SPMS, MAS Atrium], parent: null, status: checked, source: [osm], zones: [lobby, mas_atrium, lecture_theatres, tutorial_rooms, physics_labs, chemistry_labs, fine_food], ask: "Is Fine Food (video 12) inside SPMS?"}
+  - {place_id: spms, name: School of Physical and Mathematical Sciences, aliases: [SPMS, MAS Atrium], parent: null, status: checked, source: [osm], zones: [lobby, mas_atrium, lecture_theatres, tutorial_rooms, physics_labs, chemistry_labs]}
   - {place_id: cceb, name: "School of Chemistry, Chemical Engineering and Biotechnology", aliases: [CCEB, SCBE, Chemical and Biomedical Engineering Building], parent: null, status: checked, source: [cceb, osm], blocks: [N1.2, N1.3], ask: "The school also has a site at 21 Nanyang Link, beside SPMS. This entry means blocks N1.2 and N1.3 only."}
   - {place_id: sbs, name: School of Biological Sciences, aliases: [SBS], parent: null, status: checked, source: [osm]}
   - {place_id: experimental_medicine, name: Experimental Medicine Building, aliases: [Experimental Medical Building, Lee Kong Chian School of Medicine, LKCMedicine], parent: null, status: checked, source: [osm]}
@@ -109,8 +110,8 @@ places:
   - {place_id: nie, name: National Institute of Education, aliases: [NIE], parent: null, status: checked, source: [osm]}
   - {place_id: rtp, name: Research Techno Plaza, aliases: [RTP], parent: null, status: checked, source: [osm]}
   - {place_id: simtech, name: Singapore Institute of Manufacturing Technology, aliases: [SIMTech], parent: null, status: checked, source: [osm]}
-  - {place_id: ntuitive, name: NTUitive, aliases: [NTU Innovation Centre], parent: null, status: checked, source: [ntuitive, osm], ask: "This is the current site, 71 Nanyang Drive. The older Innovation Centre stood where Gaia is now. Which one does video 06 show?"}
-  - {place_id: exam_hall_c, name: Exam Hall C, aliases: [], parent: null, status: proposed, ask: "No online source found. Which building is it in (video 12, 16:54)? Video 01 at 5:43 shows a paper arrow, Hall C entrance, next to the Asian School of the Environment door."}
+  - {place_id: ntuitive, name: NTUitive, aliases: [NTU Innovation Centre], parent: null, status: checked, source: [ntuitive, osm]}   # 71 Nanyang Drive. Not the older centre where Gaia is: that site was already hoarded off in video 09 (2019)
+  - {place_id: exam_hall_c, name: Exam Hall C, aliases: [Hall C, Examination Hall C], parent: north_spine, status: checked, source: [exams], blocks: [N2-B2C-12]}
 
   # ---- Landmarks and outdoor ----
   - {place_id: nanyang_auditorium, name: Nanyang Auditorium, aliases: [], parent: null, status: checked, source: [osm]}

@@ -11,6 +11,7 @@ COLUMNS = [
     "place_id", "zone", "level", "quality_tier", "sign_type", "ocr_text", "sharpness_score",
     "person_coverage_pct", "label_source", "label_confidence", "human_verified",
     "visual_description", "is_hero_candidate", "phash", "split", "pipeline_version",
+    "reject_reason",  # empty = passed the filter. Rejected frames are labelled too, so they can be compared later
 ]
 LABEL_COLUMNS = ["place_id", "zone", "level", "label_source", "label_confidence", "human_verified"]
 CONFIDENCE = {"human": "high", "sign": "high", "chapter": "medium", "narration": "medium",
