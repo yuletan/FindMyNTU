@@ -1,0 +1,10 @@
+#!/bin/sh
+# Blocks local-only material, even when added with `git add -f`.
+# Enable once per clone: git config core.hooksPath .githooks
+bad=$(git -c core.quotePath=false diff --cached --name-only --diff-filter=ACMR | grep -iE \
+  '^(data|raw_videos)/|(^|/)\.env(\.|$)|\.(mp4|mkv|webm|mov|wav|m4a|mp3|opus|jpe?g|png|webp|gif|json3|vtt|srt|pt|pth|onnx|tflite|safetensors)$|\.info\.json$')
+if [ -n "$bad" ]; then
+  echo "Commit blocked. These files must stay local:" >&2
+  echo "$bad" >&2
+  exit 1
+fi

@@ -1,0 +1,13 @@
+# Checked on Windows 11, Python 3.13.2, CPU only. FFmpeg must also be on PATH.
+numpy==2.6.0
+opencv-contrib-python==5.1.0.95   # mediapipe needs this build; do not add opencv-python-headless beside it
+pillow==13.0.0
+imagehash==5.0.3
+pandas==3.1.2
+pyyaml==6.0.5
+rapidfuzz==4.0.1
+onnxruntime==1.32.0
+rapidocr==3.10.1
+mediapipe==1.5.0
+faster-whisper==1.2.1             # pass it a numpy array: its own file reader fails with av 19
+pytest==9.2.0

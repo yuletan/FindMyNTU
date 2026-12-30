@@ -1,0 +1,107 @@
+# Place list. Every label must use a place_id from this file, or `unknown`.
+#
+# status: seed      = given in the pipeline spec
+#         proposed  = drafted from chapter titles, waiting for user approval
+# parent: null means none, or not confirmed yet (see `ask`).
+# zones and levels are only those named by a chapter or narration. Nothing is added from a model's guess.
+
+places:
+  # ---- Pilot buildings ----
+  - place_id: the_hive
+    name: The Hive
+    aliases: [Learning Hub South, LHS, UOB Innovation Hub, dim sum building]
+    parent: null
+    pilot: true
+    status: seed
+    levels: ["1", "2", "3", "4", "5", "6", "7", "8"]   # video 17 narration: "eight levels"
+    zones: [exterior, ground_floor, atrium, classrooms, library_outpost, comms_cube]
+
+  - place_id: gaia
+    name: Gaia
+    aliases: []
+    parent: null
+    pilot: true
+    status: seed
+    levels: ["1", "2", "3", "4", "5", "6"]             # video 11 chapters
+    zones: [exterior]
+
+  - place_id: north_spine
+    name: North Spine
+    aliases: [North Spine Plaza]
+    parent: null
+    pilot: true
+    status: seed
+    levels: []
+    zones: [plaza, retail, food_court, mcdonalds, supermarket, booklink, canopy_stage, aia_canopy]
+    ask: Are Canopy Stage (video 04) and AIA Canopy (videos 03, 06) the same spot?
+
+  # ---- Other seed places ----
+  - place_id: the_arc
+    name: The Arc
+    aliases: [Learning Hub North, LHN]
+    parent: null
+    status: seed
+    levels: []
+    zones: []
+
+  - place_id: south_spine
+    name: South Spine
+    aliases: []
+    parent: null
+    status: seed
+    levels: []
+    zones: [food_court, study_areas]
+
+  - place_id: lwn_library
+    name: Lee Wee Nam Library
+    aliases: [Lee Wee Nam Lib, 李伟南图书馆]
+    parent: north_spine                                # video 17 chapter: "in north spine"
+    status: seed
+    levels: []
+    zones: []
+
+  # ---- Proposed: teaching and research buildings ----
+  - {place_id: tan_chin_tuan_lt, name: Tan Chin Tuan Lecture Theatre, aliases: [TCT-LT], parent: null, status: proposed, ask: "Parent building: North Spine, South Spine or neither?"}
+  - {place_id: lee_kong_chian_lt, name: Lee Kong Chian Lecture Theatre, aliases: [LKC-LT], parent: null, status: proposed, ask: "Parent building?"}
+  - {place_id: south_academic_block, name: South Academic Block, aliases: [], parent: null, status: proposed, ask: "Same as South Spine?"}
+  - {place_id: cavr, name: Centre for Augmented and Virtual Reality, aliases: [], parent: null, status: proposed, ask: "Parent building?"}
+  - {place_id: spms, name: School of Physical and Mathematical Sciences, aliases: [SPMS, MAS Atrium], parent: null, status: proposed, zones: [lobby, mas_atrium, lecture_theatres, tutorial_rooms, physics_labs, chemistry_labs, fine_food]}
+  - {place_id: exam_hall_c, name: Exam Hall C, aliases: [], parent: null, status: proposed}
+  - {place_id: eee, name: School of Electrical and Electronic Engineering, aliases: [EEE], parent: null, status: proposed, ask: "Separate place, or a zone of South Spine?"}
+  - {place_id: cee, name: School of Civil and Environmental Engineering, aliases: [CEE], parent: null, status: proposed, ask: "Separate place, or a zone of North Spine?"}
+  - {place_id: computer_science, name: Computer Science and Engineering, aliases: [CSE, School of Computer Science and Engineering], parent: null, status: proposed, ask: "Separate place, or a zone of North Spine?"}
+  - {place_id: cceb, name: "School of Chemistry, Chemical Engineering and Biotechnology", aliases: [CCEB, Chemical and Biomedical Engineering Building], parent: null, status: proposed, ask: "Is the 2022 'Chemical and Biomedical Engineering Building' the same building?"}
+  - {place_id: sbs, name: School of Biological Sciences, aliases: [SBS], parent: null, status: proposed}
+  - {place_id: experimental_medicine, name: Experimental Medicine Building, aliases: [Experimental Medical Building, Lee Kong Chian School of Medicine, LKCMedicine], parent: null, status: proposed}
+  - {place_id: adm, name: "School of Art, Design and Media", aliases: [ADM], parent: null, status: proposed}
+  - {place_id: wkwsci, name: Wee Kim Wee School of Communication and Information, aliases: [WKWSCI, WKW], parent: null, status: proposed}
+  - {place_id: shhk, name: SHHK Building, aliases: [SHHK, HASS, "School of Humanities, Arts and Social Sciences"], parent: null, status: proposed, ask: "Does 'School of Social Sciences' (video 02) belong here?"}
+  - {place_id: nie, name: National Institute of Education, aliases: [NIE], parent: null, status: proposed}
+  - {place_id: rtp, name: Research Techno Plaza, aliases: [RTP], parent: null, status: proposed}
+  - {place_id: simtech, name: Singapore Institute of Manufacturing Technology, aliases: [SIMTech], parent: null, status: proposed}
+  - {place_id: ntuitive, name: NTUitive, aliases: [], parent: null, status: proposed}
+
+  # ---- Proposed: landmarks and outdoor ----
+  - {place_id: nanyang_auditorium, name: Nanyang Auditorium, aliases: [], parent: null, status: proposed}
+  - {place_id: admin_building, name: Administration Building, aliases: [], parent: null, status: proposed}
+  - {place_id: chinese_heritage_centre, name: Chinese Heritage Centre, aliases: [华裔馆], parent: null, status: proposed, zones: [lawn]}
+  - {place_id: yunnan_garden, name: Yunnan Garden, aliases: [Yunan Garden, 云南园], parent: null, status: proposed, zones: [entrance, koi_pond, waterfall]}
+  - {place_id: nanyang_lake, name: Nanyang Lake, aliases: [Yunan Lake, 南洋湖], parent: null, status: proposed, zones: [pavilion]}
+  - {place_id: wee_cho_yaw_plaza, name: Wee Cho Yaw Plaza, aliases: [], parent: null, status: proposed, zones: [exterior, interior]}
+  - {place_id: wooden_bus_stop, name: Wooden Bus Stop, aliases: [], parent: null, status: proposed, ask: "Official bus stop name (video 01, 16:59, just after Gaia)?"}
+
+  # ---- Proposed: halls ----
+  - {place_id: hall_1, name: Hall of Residence 1, aliases: [Hall 1], parent: null, status: proposed}
+  - {place_id: hall_2, name: Hall of Residence 2, aliases: [Hall 2], parent: null, status: proposed}
+  - {place_id: hall_6, name: Hall of Residence 6, aliases: [Hall 6], parent: null, status: proposed}
+  - {place_id: hall_7, name: Hall of Residence 7, aliases: [Hall 7], parent: null, status: proposed}
+  - {place_id: north_hill, name: North Hill, aliases: [Binjai Hall, Tanjong Hall, Banyan Hall], parent: null, status: proposed}
+
+# Names that must not be turned into a place_id automatically.
+ambiguous_names:
+  - names: [Nanyang Business School, NBS, 南洋商学院]
+    rule: Gaia only if the footage is recent enough and the building looks like Gaia. The 2020 video 04 predates it.
+  - names: [Learning Hub, 学习中心]
+    rule: Could be The Hive or The Arc. Needs North/South or a matching picture.
+  - names: [canteen, food court, 食堂]
+    rule: Exists in several buildings. Needs the building first.

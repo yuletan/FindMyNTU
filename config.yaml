@@ -1,0 +1,48 @@
+# All thresholds live here. Do not loosen one to make a check pass:
+# propose the change with evidence and wait for approval.
+pipeline_version: "0.1.0"
+
+paths:
+  raw_videos: raw_videos
+  frames: data/frames
+  dataset: data/labeled_ntu_dataset
+  transcripts: data/transcripts
+  contact_sheets: data/contact_sheets
+  models: data/models
+  manifest: outputs/metadata_manifest.csv
+  segments: outputs/segments.csv
+  reports: outputs/reports
+
+sampling:
+  fps: 1.0
+  fps_long: 0.5
+  long_video_minutes: 30
+
+views_360:
+  yaws: [0, 90, 180, 270]
+  h_fov: 90
+  v_fov: 65
+  width: 960
+  height: 652
+
+filter:
+  blur_percentile: 20          # starting point, applied per video
+  max_face_pct: 10             # any single face
+  max_person_pct: 35           # all people together
+  person_score_min: 0.35
+  phash_max_distance: 8        # against the last KEPT frame; initial value, review at Gate 1
+
+labelling:
+  propagate_max_sec: 60
+  speech_window_sec: 10
+  vlm_max_calls_dry_run: 200
+
+checks:
+  jump_window_sec: 10
+  max_segment_sec_single_anchor: 180
+  max_place_share: 0.30
+  kept_share_min: 0.10
+  kept_share_max: 0.70
+  unknown_share_min: 0.05
+
+dry_run_videos: ["01", "09", "11", "17"]

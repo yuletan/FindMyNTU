@@ -1,0 +1,35 @@
+# Local-only material. The GitHub repo is public.
+raw_videos/
+data/
+.venv/
+__pycache__/
+.pytest_cache/
+.commandcode/
+.env
+.env.*
+
+# Media
+*.mp4
+*.mkv
+*.webm
+*.mov
+*.wav
+*.m4a
+*.mp3
+*.opus
+*.jpg
+*.jpeg
+*.png
+*.webp
+*.gif
+
+# Captions, downloader metadata, model weights
+*.info.json
+*.json3
+*.vtt
+*.srt
+*.pt
+*.pth
+*.onnx
+*.tflite
+*.safetensors
