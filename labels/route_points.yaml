@@ -1,0 +1,43 @@
+# Points on the map that each video proves, used only to double-check the labels. The picture always wins over the map.
+# [second, where, what is seen]. where = a building name on the map, or [lat, lon] of the shop or stop.
+routes:
+ "01":
+   - [17, [1.34682, 103.68099], Prime Supermarket]
+   - [169, [1.34690, 103.68028], McDonald's sign]
+   - [233, [1.34769, 103.68093], library ahead]
+   - [291, [1.34697, 103.68085], Gelare]
+   - [339, [1.34662, 103.68044], Earth Observatory door]
+   - [371, LT19A, arrow to LT19A]
+   - [393, Tan Chin Tuan Lecture Theatre, chapter Tan Chin Tuan LT]
+   - [408, [1.34412, 103.68051], Coffee Faculty sign]
+   - [499, South Spine, plaque SS2-01-13]
+   - [620, South Spine, Fine Food @South Spine]
+   - [659, UOB Innovation Hub, The Hive outside]
+   - [809, UOB Innovation Hub, The Hive ground floor]
+   - [844, Nanyang Business School at Wee Cho Yaw Plaza, chapter Gaia]
+   - [904, Nanyang Business School at Wee Cho Yaw Plaza, inside Gaia]
+   - [1019, [1.34114, 103.68366], timber bus stop]
+ "17":
+   - [5, Yunnan Garden, chapter Yunnan Gardens]
+   - [36, Singapore Hokkien Huay Kuan Building (SHHK), school names on the wall]
+   - [50, [1.34363, 103.68332], LiHO shop]
+   - [57, Singapore Hokkien Huay Kuan Building (SHHK), door plate SHHK-01-02]
+   - [71, UOB Innovation Hub, The Hive outside]
+   - [208, UOB Innovation Hub, The Hive ground floor]
+   - [230, South Spine, Fine Food @South Spine]
+   - [263, South Spine, on-screen text at South Spine]
+   - [317, [1.34696, 103.68099], Booklink]
+   - [348, [1.34682, 103.68099], Prime Supermarket]
+   - [363, [1.34700, 103.68007], North Spine food court]
+   - [383, [1.34769, 103.68093], library stairs]
+   - [420, North Spine, AIA CANOPY sign]
+   - [436, The Arc - Learning Hub North, chapter The Arc]
+
+# What the map and the pictures say together. Nothing here changes a label until the user approves it.
+findings:
+ - {video: "01", t: [404, 435], now: north_spine, proposed: south_spine, why: "Coffee Faculty sign at 404-412 s. The map puts that cafe in South Spine (SS1-01-05), opposite Nanyang Auditorium. There is a cut at 403.99 s, then one unbroken shot into the South Academic Block chapter at 436 s. Video 17 walks the same bench hall at 286-291 s, on its walk out of South Spine."}
+ - {video: "17", t: [38, 56], now: unknown, proposed: shhk, why: "LiHO shop. On-screen text at 37 s says it's there over the SHHK building, and the only campus LiHO on the map is inside SHHK."}
+ - {video: "17", t: [523, 524], now: unknown, proposed: shhk, why: "Outtake of the same LiHO sign."}
+ - {video: "17", t: [280, 291], now: unknown, proposed: south_spine, why: "Fast walk with cuts at 280.0 and 284.9 s, but South Spine on both sides: brick corridor, lift, then the same bench hall as video 01 at 418-435 s. The floor changes to grey stripes at 292 s."}
+ - {video: "01", t: [905, 1012], now: unknown, proposed: gaia, why: "Same timber hall on both sides of the two cuts (952 and 969 s), then out of a door and down a ramp to the bus stop that the map puts 9 m from Gaia. Needs the user's approval because the 60 s rule stops the label at 904 s."}
+ - {video: "17", t: [499, 515], now: unknown, proposed: unknown, why: "Outtake at a dark door with cuts on both sides. Neither the map nor the picture names it."}

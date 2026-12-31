@@ -52,5 +52,7 @@ The folders are rebuilt from the manifests on every run. Fix a label in `labels/
 | `places.yaml` | Allowed place labels |
 | `videos.yaml` | Per-video settings: layout, language, parts to skip |
 | `labels/` | Reviewed timeline of each video: place, zone, level and the evidence for each stretch |
+| `labels/route_points.yaml` | Points each video proves, used by the map check, and what it found |
+| `maps/ntu_osm.json` | Campus buildings and paths, (c) OpenStreetMap contributors, ODbL |
 | `src/pipeline/` | Extraction, filtering, labelling rules, manifest, place list, room codes, sanity checks |
 | `outputs/` | Manifest, segments and gate reports |

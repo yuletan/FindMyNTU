@@ -11,3 +11,5 @@ rapidocr==3.10.1
 mediapipe==1.5.0
 faster-whisper==1.2.1             # pass it a numpy array: its own file reader fails with av 19
 pytest==9.2.0
+shapely==2.2.0                    # map check only
+matplotlib==3.11.2                # map check only

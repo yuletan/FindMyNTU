@@ -1,0 +1,44 @@
+MAP CHECK
+Map data (c) OpenStreetMap contributors, ODbL.
+Speed is the slowest possible: straight-line distance / time between two proven points.
+0 m means the same or touching buildings, so the map cannot test that step.
+Videos 09 (fixed 360 viewpoints) and 11 (all inside Gaia) have no route to test.
+
+VIDEO 01
+    17-169 s   80 m in 152 s = 0.5 m/s, 0 cuts  ok           | Prime Supermarket -> McDonald's sign
+   169-233 s  113 m in  64 s = 1.8 m/s, 0 cuts  ok           | McDonald's sign -> library ahead
+   233-291 s   80 m in  58 s = 1.4 m/s, 1 cuts  ok           | library ahead -> Gelare
+   291-339 s   60 m in  48 s = 1.2 m/s, 0 cuts  ok           | Gelare -> Earth Observatory door
+   339-371 s   32 m in  32 s = 1.0 m/s, 0 cuts  ok           | Earth Observatory door -> arrow to LT19A
+   371-393 s   83 m in  22 s = 3.8 m/s, 5 cuts  too fast to walk: there is a cut | arrow to LT19A -> chapter Tan Chin Tuan LT
+   393-408 s  120 m in  15 s = 8.0 m/s, 1 cuts  too fast to walk: there is a cut | chapter Tan Chin Tuan LT -> Coffee Faculty sign
+   408-499 s    0 m in  91 s = 0.0 m/s, 2 cuts  ok           | Coffee Faculty sign -> plaque SS2-01-13
+   499-620 s    0 m in 121 s = 0.0 m/s, 1 cuts  ok           | plaque SS2-01-13 -> Fine Food @South Spine
+   620-659 s   19 m in  39 s = 0.5 m/s, 0 cuts  ok           | Fine Food @South Spine -> The Hive outside
+   659-809 s    0 m in 150 s = 0.0 m/s, 5 cuts  ok           | The Hive outside -> The Hive ground floor
+   809-844 s   31 m in  35 s = 0.9 m/s, 2 cuts  ok           | The Hive ground floor -> chapter Gaia
+   844-904 s    0 m in  60 s = 0.0 m/s, 1 cuts  ok           | chapter Gaia -> inside Gaia
+   904-1019s    9 m in 115 s = 0.1 m/s, 2 cuts  ok           | inside Gaia -> timber bus stop
+
+VIDEO 17
+     5-36  s   66 m in  31 s = 2.1 m/s, 4 cuts  hurried: there is a cut | chapter Yunnan Gardens -> school names on the wall
+    36-50  s    0 m in  14 s = 0.0 m/s, 1 cuts  ok           | school names on the wall -> LiHO shop
+    50-57  s    0 m in   7 s = 0.0 m/s, 1 cuts  ok           | LiHO shop -> door plate SHHK-01-02
+    57-71  s   12 m in  14 s = 0.9 m/s, 1 cuts  ok           | door plate SHHK-01-02 -> The Hive outside
+    71-208 s    0 m in 137 s = 0.0 m/s, 8 cuts  ok           | The Hive outside -> The Hive ground floor
+   208-230 s   19 m in  22 s = 0.9 m/s, 0 cuts  ok           | The Hive ground floor -> Fine Food @South Spine
+   230-263 s    0 m in  33 s = 0.0 m/s, 2 cuts  ok           | Fine Food @South Spine -> on-screen text at South Spine
+   263-317 s  300 m in  54 s = 5.6 m/s, 2 cuts  too fast to walk: there is a cut | on-screen text at South Spine -> Booklink
+   317-348 s   15 m in  31 s = 0.5 m/s, 1 cuts  ok           | Booklink -> Prime Supermarket
+   348-363 s  104 m in  15 s = 7.0 m/s, 2 cuts  too fast to walk: there is a cut | Prime Supermarket -> North Spine food court
+   363-383 s  122 m in  20 s = 6.1 m/s, 1 cuts  too fast to walk: there is a cut | North Spine food court -> library stairs
+   383-420 s    0 m in  37 s = 0.0 m/s, 1 cuts  ok           | library stairs -> AIA CANOPY sign
+   420-436 s   10 m in  16 s = 0.6 m/s, 1 cuts  ok           | AIA CANOPY sign -> chapter The Arc
+
+FINDINGS (proposals only, no label has been changed)
+  01 at 404-435 s: north_spine -> south_spine. Coffee Faculty sign at 404-412 s. The map puts that cafe in South Spine (SS1-01-05), opposite Nanyang Auditorium. There is a cut at 403.99 s, then one unbroken shot into the South Academic Block chapter at 436 s. Video 17 walks the same bench hall at 286-291 s, on its walk out of South Spine.
+  17 at 38-56 s: unknown -> shhk. LiHO shop. On-screen text at 37 s says it's there over the SHHK building, and the only campus LiHO on the map is inside SHHK.
+  17 at 523-524 s: unknown -> shhk. Outtake of the same LiHO sign.
+  17 at 280-291 s: unknown -> south_spine. Fast walk with cuts at 280.0 and 284.9 s, but South Spine on both sides: brick corridor, lift, then the same bench hall as video 01 at 418-435 s. The floor changes to grey stripes at 292 s.
+  01 at 905-1012 s: unknown -> gaia. Same timber hall on both sides of the two cuts (952 and 969 s), then out of a door and down a ramp to the bus stop that the map puts 9 m from Gaia. Needs the user's approval because the 60 s rule stops the label at 904 s.
+  17 at 499-515 s: unknown -> unknown. Outtake at a dark door with cuts on both sides. Neither the map nor the picture names it.
