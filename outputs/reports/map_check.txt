@@ -35,10 +35,10 @@ VIDEO 17
    383-420 s    0 m in  37 s = 0.0 m/s, 1 cuts  ok           | library stairs -> AIA CANOPY sign
    420-436 s   10 m in  16 s = 0.6 m/s, 1 cuts  ok           | AIA CANOPY sign -> chapter The Arc
 
-FINDINGS (proposals only, no label has been changed)
+FINDINGS (label before -> label after, approved by the user)
   01 at 404-435 s: north_spine -> south_spine. Coffee Faculty sign at 404-412 s. The map puts that cafe in South Spine (SS1-01-05), opposite Nanyang Auditorium. There is a cut at 403.99 s, then one unbroken shot into the South Academic Block chapter at 436 s. Video 17 walks the same bench hall at 286-291 s, on its walk out of South Spine.
   17 at 38-56 s: unknown -> shhk. LiHO shop. On-screen text at 37 s says it's there over the SHHK building, and the only campus LiHO on the map is inside SHHK.
   17 at 523-524 s: unknown -> shhk. Outtake of the same LiHO sign.
   17 at 280-291 s: unknown -> south_spine. Fast walk with cuts at 280.0 and 284.9 s, but South Spine on both sides: brick corridor, lift, then the same bench hall as video 01 at 418-435 s. The floor changes to grey stripes at 292 s.
-  01 at 905-1012 s: unknown -> gaia. Same timber hall on both sides of the two cuts (952 and 969 s), then out of a door and down a ramp to the bus stop that the map puts 9 m from Gaia. Needs the user's approval because the 60 s rule stops the label at 904 s.
-  17 at 499-515 s: unknown -> unknown. Outtake at a dark door with cuts on both sides. Neither the map nor the picture names it.
+  01 at 905-1012 s: unknown -> gaia. Same timber hall on both sides of the two cuts (952 and 969 s), then out of a door and down a ramp to the bus stop that the map puts 9 m from Gaia. The 60 s rule stopped the label at 904 s; the user confirmed the rest.
+  17 at 499-515 s: unknown -> the_hive. The map could not place this dark door. The user recognised it as a classroom door of the Hive.

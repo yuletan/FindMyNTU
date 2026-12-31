@@ -14,3 +14,10 @@ def test_speed_verdicts():
     assert judge(1.2, 0) == "ok"
     assert judge(8, 1) == "too fast to walk: there is a cut"
     assert "sped up" in judge(8, 0)
+
+
+def test_user_confirmation_covers_only_its_own_stretch():
+    from pipeline.labelling import label_source
+    seg, cfg = {"why": [[[10, 20], "human", "x"]]}, {"propagate_max_sec": 60, "speech_window_sec": 5}
+    assert label_source(15, seg, {"cuts": [12.0]}, cfg) == "human"
+    assert label_source(21, seg, {"cuts": []}, cfg) is None

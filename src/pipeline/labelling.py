@@ -10,7 +10,7 @@ import yaml
 from .common import ROOT
 from .manifest import CONFIDENCE
 
-KINDS = {"sign", "chapter", "narration", "landmark", "match"}
+KINDS = {"sign", "chapter", "narration", "landmark", "match", "human"}   # human: the user confirmed the place for this stretch
 KEYS = {"t", "place", "zone", "level", "level_at", "level_why", "why", "see", "suggest", "note"}
 
 
@@ -39,6 +39,10 @@ def label_source(sec, segment, timeline, cfg):
         span = _span(when)
         gap = _gap(sec, span)
         free = whole or kind == "chapter" or not _cut_between(sec, span, cuts)
+        if kind == "human":                       # holds for exactly the stretch the user confirmed, cuts included
+            if gap == 0:
+                found.add("human")
+            continue
         if gap > cfg["propagate_max_sec"] or not free:
             continue
         if kind == "chapter" and sec >= span[0]:
@@ -49,7 +53,7 @@ def label_source(sec, segment, timeline, cfg):
             found.add("narration")
         elif kind != "chapter":
             found.add("propagated")
-    return next((s for s in ("sign", "chapter", "narration", "propagated") if s in found), None)
+    return next((s for s in ("human", "sign", "chapter", "narration", "propagated") if s in found), None)
 
 
 def sign_at(sec, timeline):

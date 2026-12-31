@@ -1,76 +1,79 @@
 GATE 2: PLACE LABELS FOR THE FOUR DRY-RUN VIDEOS
 
-112 segments. Kept set: 1755 frames. All set: 2921 frames (the same 1755 plus 1166 rejected).
+121 segments. Kept set: 1755 frames. All set: 2921 frames (the same 1755 plus 1166 rejected).
 
 UNKNOWN SHARE
-  video 01: kept 112 (14%) of 824; rejected 13 (6%) of 224; all 125 (12%) of 1048
+  video 01: kept 15 (2%) of 824; rejected 6 (3%) of 224; all 21 (2%) of 1048
   video 09: kept 1 (2%) of 52; rejected 47 (8%) of 580; all 48 (8%) of 632
   video 11: kept 1 (0%) of 594; rejected 8 (7%) of 108; all 9 (1%) of 702
-  video 17: kept 61 (21%) of 285; rejected 57 (22%) of 254; all 118 (22%) of 539
-  total: kept 175 (10%) of 1755; rejected 125 (11%) of 1166; all 300 (10%) of 2921
+  video 17: kept 45 (16%) of 285; rejected 23 (9%) of 254; all 68 (13%) of 539
+  total: kept 62 (4%) of 1755; rejected 84 (7%) of 1166; all 146 (5%) of 2921
 
 LABELLED FRAMES BY PLACE
   place                           kept   all  signs(kept)  videos
-  the_hive                         279   936            3  01, 09, 17
-  gaia                             635   754           26  01, 11
-  north_spine                      375   513            2  01, 17
-  south_spine                      209   272           10  01, 17
+  the_hive                         282   953            3  01, 09, 17
+  gaia                             732   858           26  01, 11
+  north_spine                      344   476            2  01, 17
+  south_spine                      244   316           10  01, 17
+  shhk                              22    52           12  17
   the_arc                           20    40            1  17
   lwn_library                       18    35            5  17
-  shhk                              16    31           12  17
   yunnan_garden                      5    16            0  17
   bus_stop_academic_bldg_sth        12    13            0  01
   cavr                              11    11            3  01
+  asian_school_environment           3     5            3  01
   no frames yet for 25 places: adm, admin_building, cceb, cee, chinese_heritage_centre, computer_science, eee, exam_hall_c, experimental_medicine, hall_1, hall_2, hall_6, hall_7, lee_kong_chian_lt, nanyang_auditorium, nanyang_lake, nie, north_hill, ntuitive, rtp, sbs, simtech, spms, tan_chin_tuan_lt, wkwsci
 
 HOW EACH LABEL WAS REACHED (kept / all)
   sign            59    99   confidence high
-  chapter        715   962   confidence medium
-  narration      114   538   confidence medium
-  propagated     692  1022   confidence medium
+  chapter        682   921   confidence medium
+  narration      112   532   confidence medium
+  propagated     689  1016   confidence medium
 
 CHECKS
   ok   every kept row has a file and the reverse
   ok   every rejected row has a file and the reverse
   ok   every place is in places.yaml
   FLAG no place changes and back within 10 s
+         video 01 at 336s: north_spine -> asian_school_environment -> north_spine
          video 17 at 205s: the_hive -> south_spine -> the_hive
-         video 17 at 522s: north_spine -> the_hive -> north_spine
          video 17 at 528s: the_hive -> north_spine -> the_hive
   ok   no segment over 180 s on one piece of evidence
   FLAG no place over 30% of labelled frames (kept set)
-         gaia holds 40% of labelled frames
+         gaia holds 43% of labelled frames
   FLAG no place over 30% of labelled frames (all set)
-         the_hive holds 36% of labelled frames
-  ok   unknown share at least 5% (kept set)
-  ok   unknown share at least 5% (all set)
+         the_hive holds 34% of labelled frames
+         gaia holds 31% of labelled frames
+  FLAG unknown share at least 5% (kept set)
+         unknown share is 4%, expected 5% to 100%
+  FLAG unknown share at least 5% (all set)
+         unknown share is 5%, expected 5% to 100%
   ok   no video is in both train and test
 
 UNKNOWN STRETCHES
   01_s005 15-15s, 1 kept + 0 rejected: wooden hall with tables [suggested: gaia] (same view as 951-952 s, which itself has no evidence within 60 s)
   01_s006 16-16s, 1 kept + 0 rejected: transition graphic
-  01_s018 387-392s, 3 kept + 3 rejected: view of trees from the car park walkway and a directory board [suggested: north_spine] (over 60 s since the last evidence)
-  01_s029 657-658s, 2 kept + 0 rejected: round towers seen from the edge of the food court seating (filmed from South Spine but the picture shows the Hive)
-  01_s038 905-1018s, 105 kept + 9 rejected: timber corridors and hall and seminar room doors [suggested: gaia] (same chapter but over 60 s since the last evidence)
-  01_s040 1032-1032s, 0 kept + 1 rejected: transition flash
+  01_s020 387-392s, 3 kept + 3 rejected: view of trees from the car park walkway and a directory board [suggested: north_spine] (over 60 s since the last evidence)
+  01_s033 657-658s, 2 kept + 0 rejected: round towers seen from the edge of the food court seating (filmed from South Spine but the picture shows the Hive)
+  01_s041 849-852s, 2 kept + 2 rejected: round towers seen from beside the timber building (filmed at Gaia but the picture shows the Hive)
+  01_s045 1013-1018s, 6 kept + 0 rejected: covered ramp from the timber building down to the road [suggested: gaia]
+  01_s047 1032-1032s, 0 kept + 1 rejected: transition flash
   09_s001 0-3s, 0 kept + 16 rejected: black opening
   09_s008 150-157s, 1 kept + 31 rejected: white end card
   11_s002 21-23s, 0 kept + 3 rejected: selfie with a subscribe graphic
   11_s021 696-701s, 1 kept + 5 rejected: end card
   17_s001 0-4s, 0 kept + 5 rejected: selfie in a street with the video title
-  17_s005 38-56s, 6 kept + 13 rejected: LiHO drinks shop in a glass-walled space (a shop never proves the building)
   17_s016 209-220s, 12 kept + 0 rejected: fast walk along roads between the Hive and South Spine
-  17_s021 280-297s, 11 kept + 7 rejected: fast walk through a corridor, lift, bench hall and covered walkway
-  17_s022 298-309s, 6 kept + 6 rejected: covered walkway beside a car park [suggested: north_spine] (looks like the walkway in video 01 at 345-386 s)
-  17_s031 422-435s, 13 kept + 1 rejected: fast walk over a covered bridge, bus stop and road
-  17_s033 476-489s, 10 kept + 4 rejected: fast walk along covered walkways towards NIE
-  17_s034 490-493s, 0 kept + 4 rejected: selfie with a title
-  17_s036 499-515s, 3 kept + 14 rejected: outtake at a dark classroom door [suggested: the_hive] (probably a tutorial room door in the Hive but nothing names it)
-  17_s038 523-524s, 0 kept + 2 rejected: LiHO shop sign (a shop never proves the building)
+  17_s023 292-297s, 4 kept + 2 rejected: striped floor and covered walkway with a blue ceiling [suggested: north_spine] (looks like the walkway in video 01 at 399-403 s)
+  17_s024 298-309s, 6 kept + 6 rejected: covered walkway beside a car park [suggested: north_spine] (looks like the walkway in video 01 at 345-386 s)
+  17_s033 422-435s, 13 kept + 1 rejected: fast walk over a covered bridge, bus stop and road
+  17_s035 476-489s, 10 kept + 4 rejected: fast walk along covered walkways towards NIE
+  17_s036 490-493s, 0 kept + 4 rejected: selfie with a title
 
 LABELLED, BUT WITH A NOTE
-  01_s019 393-403s north_spine: no lecture theatre is visible so only the parent building is labelled
-  01_s020 404-435s north_spine: no lecture theatre is visible so only the parent building is labelled
+  01_s021 393-403s north_spine: no lecture theatre is visible so only the parent building is labelled
+  01_s022 404-435s south_spine: map address SS1-01-05
   09_s002 4-42s the_hive: views at yaw 180 and 270 face away from the building
   11_s001 0-20s gaia: 3-7 s pan across the road from the same spot
   11_s020 662-695s gaia: several floors look alike so no level is given
+  17_s020 268-279s south_spine: same walkway as video 01 at 556-559 s, which has a LEVEL B3 sign, but no level sign in this video

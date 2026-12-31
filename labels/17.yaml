@@ -9,7 +9,7 @@ segments:
   - {t: [5, 18], place: yunnan_garden, why: [[5, chapter, Yunnan Gardens]], see: pavilion with red pillars and garden plants}
   - {t: [19, 20], place: yunnan_garden, zone: waterfall, why: [[19, narration, "there's also a waterfall"]], see: small rock waterfall behind a railing}
   - {t: [21, 37], place: shhk, why: [[21, chapter, SHHK], [22, sign, School of Humanities], [[26, 28], sign, School of Humanities], [[34, 37], sign, School of Social Sciences]], see: white building with the school names on it}
-  - {t: [38, 56], place: unknown, why: [], see: LiHO drinks shop in a glass-walled space, note: a shop never proves the building}
+  - {t: [38, 56], place: shhk, why: [[[38, 56], human, LiHO shop in SHHK]], see: LiHO drinks shop in a glass-walled space}
   - {t: [57, 70], place: shhk, level: "1", level_at: [57], level_why: door plate SHHK-01-02, why: [[57, sign, "UNDERGRADUATE EDUCATION OFFICE, SHHK-01-02"], [[58, 68], sign, School of Social Sciences on the wall]], see: office entrance with timber slats}
   - {t: [71, 80], place: the_hive, zone: exterior, why: [[71, chapter, The Hive]], see: round towers from the road}
   - {t: [81, 103], place: the_hive, zone: atrium, why: [[71, chapter, The Hive], [94, narration, "you can see the eight levels"]], see: ground floor and the view up the atrium}
@@ -24,8 +24,10 @@ segments:
   - {t: [221, 231], place: south_spine, zone: food_court, why: [[[229, 231], sign, Fine Food @South Spine]], see: outdoor blue seating then the food court hall}
   - {t: [232, 262], place: south_spine, zone: food_court, why: [[206, chapter, "South Spine (directions, food court, Chicha)"]], see: food court stalls and seating}
   - {t: [263, 267], place: south_spine, zone: food_court, why: [[263, narration, "on-screen: walking from South Spine to North Spine"]], see: food court seating}
-  - {t: [268, 279], place: south_spine, why: [[263, narration, "on-screen: walking from South Spine to North Spine"]], see: brick walkway beside a car park}
-  - {t: [280, 297], place: unknown, why: [], see: "fast walk through a corridor, lift, bench hall and covered walkway"}
+  - {t: [268, 279], place: south_spine, zone: basement_carpark, why: [[[268, 279], human, basement car park walkway where people walk and study]], see: brick walkway beside a car park with study benches, note: "same walkway as video 01 at 556-559 s, which has a LEVEL B3 sign, but no level sign in this video"}
+  - {t: [280, 285], place: south_spine, why: [[[280, 285], human, way out of South Spine]], see: brick corridor and a lift}
+  - {t: [286, 291], place: south_spine, zone: coffee_faculty, why: [[[286, 291], human, same bench hall as video 01 at 418-435 s]], see: bench hall with a cream floor}
+  - {t: [292, 297], place: unknown, suggest: north_spine, why: [], see: striped floor and covered walkway with a blue ceiling, note: looks like the walkway in video 01 at 399-403 s}
   - {t: [298, 309], place: unknown, suggest: north_spine, why: [], see: covered walkway beside a car park, note: looks like the walkway in video 01 at 345-386 s}
   - {t: [310, 316], place: north_spine, zone: retail, why: [[311, sign, NORTH SPINE PLAZA on the wall]], see: shop corridor with striped floor}
   - {t: [317, 339], place: north_spine, zone: booklink, why: [[317, chapter, "North Spine (Booklink, supermarket)"]], see: bookshop front and shelves}
@@ -40,9 +42,9 @@ segments:
   - {t: [476, 489], place: unknown, why: [], see: fast walk along covered walkways towards NIE}
   - {t: [490, 493], place: unknown, why: [], see: selfie with a title}
   - {t: [494, 498], place: north_spine, zone: booklink, why: [[[494, 498], match, same shop interior as 332-338 s]], see: outtake in the bookshop}
-  - {t: [499, 515], place: unknown, suggest: the_hive, why: [], see: outtake at a dark classroom door, note: probably a tutorial room door in the Hive but nothing names it}
+  - {t: [499, 515], place: the_hive, zone: classrooms, why: [[[499, 515], human, classroom door of the Hive]], see: outtake at a dark classroom door with a keypad}
   - {t: [516, 522], place: north_spine, zone: food_court, why: [[[516, 522], match, same stalls and signs as 374-378 s]], see: outtake in the food court}
-  - {t: [523, 524], place: unknown, why: [], see: LiHO shop sign, note: a shop never proves the building}
+  - {t: [523, 524], place: shhk, why: [[[523, 524], human, LiHO shop in SHHK]], see: LiHO shop sign}
   - {t: [525, 528], place: the_hive, zone: exterior, why: [[[525, 528], match, same view as 72-73 s]], see: outtake in front of the round towers}
   - {t: [529, 533], place: north_spine, zone: food_court, why: [[[532, 533], narration, "on-screen: at the North Spine Food Court"], [[529, 531], match, same view as 363-366 s]], see: outtake at the Koufu entrance}
   - {t: [534, 536], place: the_hive, zone: classrooms, why: [[[534, 536], match, same room as 126-131 s]], see: outtake in the round-table classroom}

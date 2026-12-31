@@ -33,11 +33,11 @@ routes:
    - [420, North Spine, AIA CANOPY sign]
    - [436, The Arc - Learning Hub North, chapter The Arc]
 
-# What the map and the pictures say together. Nothing here changes a label until the user approves it.
+# What the map and the pictures say together. The user approved these on 2026-12-31, and the timelines in labels/ now carry them.
 findings:
  - {video: "01", t: [404, 435], now: north_spine, proposed: south_spine, why: "Coffee Faculty sign at 404-412 s. The map puts that cafe in South Spine (SS1-01-05), opposite Nanyang Auditorium. There is a cut at 403.99 s, then one unbroken shot into the South Academic Block chapter at 436 s. Video 17 walks the same bench hall at 286-291 s, on its walk out of South Spine."}
  - {video: "17", t: [38, 56], now: unknown, proposed: shhk, why: "LiHO shop. On-screen text at 37 s says it's there over the SHHK building, and the only campus LiHO on the map is inside SHHK."}
  - {video: "17", t: [523, 524], now: unknown, proposed: shhk, why: "Outtake of the same LiHO sign."}
  - {video: "17", t: [280, 291], now: unknown, proposed: south_spine, why: "Fast walk with cuts at 280.0 and 284.9 s, but South Spine on both sides: brick corridor, lift, then the same bench hall as video 01 at 418-435 s. The floor changes to grey stripes at 292 s."}
- - {video: "01", t: [905, 1012], now: unknown, proposed: gaia, why: "Same timber hall on both sides of the two cuts (952 and 969 s), then out of a door and down a ramp to the bus stop that the map puts 9 m from Gaia. Needs the user's approval because the 60 s rule stops the label at 904 s."}
- - {video: "17", t: [499, 515], now: unknown, proposed: unknown, why: "Outtake at a dark door with cuts on both sides. Neither the map nor the picture names it."}
+ - {video: "01", t: [905, 1012], now: unknown, proposed: gaia, why: "Same timber hall on both sides of the two cuts (952 and 969 s), then out of a door and down a ramp to the bus stop that the map puts 9 m from Gaia. The 60 s rule stopped the label at 904 s; the user confirmed the rest."}
+ - {video: "17", t: [499, 515], now: unknown, proposed: the_hive, why: "The map could not place this dark door. The user recognised it as a classroom door of the Hive."}

@@ -80,7 +80,7 @@ places:
     source: [osm]
     blocks: [SS, S1, S2, S3, S4]
     levels: []
-    zones: [food_court, study_areas]   # Fine Food is the food_court: video 12 at 13:40 and video 01 at 9:43 show the same hall
+    zones: [food_court, study_areas, coffee_faculty, basement_carpark]   # coffee_faculty (top floor) and basement_carpark (car park walkway with study benches) are on the side towards North Spine, by Nanyang Auditorium and TCT-LT (user). Fine Food is the food_court: video 12 at 13:40 and video 01 at 9:43 show the same hall
 
   - place_id: lwn_library
     name: Lee Wee Nam Library
@@ -111,6 +111,7 @@ places:
   - {place_id: rtp, name: Research Techno Plaza, aliases: [RTP], parent: null, status: checked, source: [osm]}
   - {place_id: simtech, name: Singapore Institute of Manufacturing Technology, aliases: [SIMTech], parent: null, status: checked, source: [osm]}
   - {place_id: ntuitive, name: NTUitive, aliases: [NTU Innovation Centre], parent: null, status: checked, source: [ntuitive, osm]}   # 71 Nanyang Drive. Not the older centre where Gaia is: that site was already hoarded off in video 09 (2019)
+  - {place_id: asian_school_environment, name: Asian School of the Environment, aliases: [ASE, Earth Observatory of Singapore, EOS], parent: null, status: confirmed, source: [osm]}   # beside North Spine
   - {place_id: exam_hall_c, name: Exam Hall C, aliases: [Hall C, Examination Hall C], parent: north_spine, status: checked, source: [exams], blocks: [N2-B2C-12]}
 
   # ---- Landmarks and outdoor ----

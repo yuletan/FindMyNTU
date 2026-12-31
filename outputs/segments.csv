@@ -15,31 +15,38 @@ segment_id,video_id,start_sec,end_sec,place_id,zone,level,suggested_place_id,sou
 01_s014,01,226,250,north_spine,,,,propagated,1,233-234s landmark: LEE WEE NAM LIBRARY on the neighbouring building,,,green carpeted event space and the spiral stairs up,21,4
 01_s015,01,251,290,north_spine,,,,propagated,2,251-252s landmark: LEE WEE NAM LIBRARY on the neighbouring building; 282-286s landmark: LEE WEE NAM LIBRARY on the neighbouring building,,,upper wooden deck under the roof with climbing plants,33,7
 01_s016,01,291,325,north_spine,retail,,,propagated,1,"291-306s landmark: shops already passed in this chapter (Gelare, Pasta Express)",,,shop corridor with striped floor,29,6
-01_s017,01,326,386,north_spine,,,,chapter,1,326s chapter: North Spine,,,glass-door corridor then a covered walkway beside a car park,44,17
-01_s018,01,387,392,unknown,,,north_spine,,0,,,over 60 s since the last evidence,view of trees from the car park walkway and a directory board,3,3
-01_s019,01,393,403,north_spine,,,tan_chin_tuan_lt,chapter,1,393s chapter: Tan Chin Tuan LT (part of North Spine),,no lecture theatre is visible so only the parent building is labelled,covered walkway with bougainvillea,9,2
-01_s020,01,404,435,north_spine,,,tan_chin_tuan_lt,chapter,1,393s chapter: Tan Chin Tuan LT (part of North Spine),,no lecture theatre is visible so only the parent building is labelled,cafe and bench area with painted pillars,28,4
-01_s021,01,436,454,south_spine,,,,chapter,1,436s chapter: South Academic Block,,,brick-floor corridor,16,3
-01_s022,01,455,465,cavr,,,,chapter+sign,2,455s chapter: Centre for Augmented and Virtual Reality; 461-463s sign: AUGMENTED AND ... beside the entrance,,,green glass frontage and entrance door,11,0
-01_s023,01,466,489,south_spine,,,,chapter,1,455s chapter: Centre for Augmented and Virtual Reality (part of South Spine),,,brick-floor corridor after the centre,19,5
-01_s024,01,490,522,south_spine,,1,,propagated+sign,2,"499s sign: SS TR+92, Tutorial Room SS2-01-13; 519s sign: SS TR+96",door plaque SS2-01-13,,curved white corridor with tutorial room doors,28,5
-01_s025,01,523,551,south_spine,,,,propagated+sign,2,523-524s sign: LIFT NO.: SS3-4; 540-543s sign: LIFT NO.: SS3-4,,,lift doors and the inside of a lift,20,9
-01_s026,01,552,575,south_spine,,B3,,propagated,1,540-543s sign: LIFT NO.: SS3-4,LEVEL B3 sign at 551 s on leaving the lift,,brick walkway beside a car park,22,2
-01_s027,01,576,623,south_spine,food_court,,,chapter+sign,3,576s chapter: South Spine Food Court; 593s sign: Fine Food @South Spine; 618-621s sign: Fine Food @South Spine,,,food court with stalls and seating,38,10
-01_s028,01,624,656,south_spine,food_court,,,propagated,1,618-621s sign: Fine Food @South Spine,,,outdoor blue seating beside the food court,27,6
-01_s029,01,657,658,unknown,,,,,0,,,filmed from South Spine but the picture shows the Hive,round towers seen from the edge of the food court seating,2,0
-01_s030,01,659,689,the_hive,exterior,,,chapter,1,659s chapter: The Hive Exterior,,,round towers seen from the road and the covered walkway,22,9
-01_s031,01,690,709,the_hive,atrium,,,chapter,1,690s chapter: The Hive Interior,,,atrium with curved balconies,16,4
-01_s032,01,710,769,the_hive,classrooms,,,chapter+sign,4,710s chapter: The Hive Classrooms; 715s sign: LHS TR+; 722s sign: LHS TR+; 726s sign: LHS TR+,,,"classroom doors, balcony corridor and stairwell",49,11
-01_s033,01,770,783,the_hive,atrium,,,propagated,1,770-783s match: same view as 766-769 s,,,atrium seen from a balcony,14,0
-01_s034,01,784,809,the_hive,ground_floor,,,chapter,1,784s chapter: The Hive Ground Floor,,,ground floor under the towers,26,0
-01_s035,01,810,843,the_hive,exterior,,,chapter,1,784s chapter: The Hive Ground Floor,,,paved forecourt and the towers from outside,22,12
-01_s036,01,844,856,gaia,exterior,,,chapter,1,844s chapter: Gaia,,,covered link outside a timber building with views back to the round towers,9,4
-01_s037,01,857,904,gaia,interior,,,chapter,1,844s chapter: Gaia,,,timber corridors and open study areas,33,15
-01_s038,01,905,1018,unknown,,,gaia,,0,,,same chapter but over 60 s since the last evidence,timber corridors and hall and seminar room doors,105,9
-01_s039,01,1019,1031,bus_stop_academic_bldg_sth,,,,chapter,1,1019s chapter: Wooden Bus Stop,,,timber bus stop beside a road,12,1
-01_s040,01,1032,1032,unknown,,,,,0,,,,transition flash,0,1
-01_s041,01,1033,1047,the_hive,exterior,,,propagated,1,1033-1047s match: same view as 835-836 s,,,closing still of the round towers from the road,1,14
+01_s017,01,326,336,north_spine,,,,chapter,1,326s chapter: North Spine,,,glass-door corridor,9,2
+01_s018,01,337,341,asian_school_environment,,,,human,2,337-341s human: user approved this as its own place; 337-341s sign: Earth Observatory of Singapore / Asian School of the Environment,,,entrance door with both names above it,3,2
+01_s019,01,342,386,north_spine,,,,chapter,1,326s chapter: North Spine,,,covered walkway beside a car park,32,13
+01_s020,01,387,392,unknown,,,north_spine,,0,,,over 60 s since the last evidence,view of trees from the car park walkway and a directory board,3,3
+01_s021,01,393,403,north_spine,,,tan_chin_tuan_lt,chapter,1,393s chapter: Tan Chin Tuan LT (part of North Spine),,no lecture theatre is visible so only the parent building is labelled,covered walkway with bougainvillea,9,2
+01_s022,01,404,435,south_spine,coffee_faculty,,,human,1,"404-435s human: top floor between North Spine and South Spine, near Nanyang Auditorium and TCT-LT",,map address SS1-01-05,Coffee Faculty cafe and bench hall with painted pillars,28,4
+01_s023,01,436,454,south_spine,,,,chapter,1,436s chapter: South Academic Block,,,brick-floor corridor,16,3
+01_s024,01,455,465,cavr,,,,chapter+sign,2,455s chapter: Centre for Augmented and Virtual Reality; 461-463s sign: AUGMENTED AND ... beside the entrance,,,green glass frontage and entrance door,11,0
+01_s025,01,466,489,south_spine,,,,chapter,1,455s chapter: Centre for Augmented and Virtual Reality (part of South Spine),,,brick-floor corridor after the centre,19,5
+01_s026,01,490,522,south_spine,,1,,propagated+sign,2,"499s sign: SS TR+92, Tutorial Room SS2-01-13; 519s sign: SS TR+96",door plaque SS2-01-13,,curved white corridor with tutorial room doors,28,5
+01_s027,01,523,551,south_spine,,,,propagated+sign,2,523-524s sign: LIFT NO.: SS3-4; 540-543s sign: LIFT NO.: SS3-4,,,lift doors and the inside of a lift,20,9
+01_s028,01,552,555,south_spine,,B3,,propagated,1,540-543s sign: LIFT NO.: SS3-4,LEVEL B3 sign at 551 s on leaving the lift,,lift lobby with a brick floor,4,0
+01_s029,01,556,559,south_spine,basement_carpark,B3,,propagated,1,540-543s sign: LIFT NO.: SS3-4,LEVEL B3 sign at 551 s on leaving the lift,,brick walkway beside a car park with study benches,4,0
+01_s030,01,560,575,south_spine,,B3,,propagated,1,540-543s sign: LIFT NO.: SS3-4,LEVEL B3 sign at 551 s on leaving the lift,,brick walkway beside a car park,14,2
+01_s031,01,576,623,south_spine,food_court,,,chapter+sign,3,576s chapter: South Spine Food Court; 593s sign: Fine Food @South Spine; 618-621s sign: Fine Food @South Spine,,,food court with stalls and seating,38,10
+01_s032,01,624,656,south_spine,food_court,,,propagated,1,618-621s sign: Fine Food @South Spine,,,outdoor blue seating beside the food court,27,6
+01_s033,01,657,658,unknown,,,,,0,,,filmed from South Spine but the picture shows the Hive,round towers seen from the edge of the food court seating,2,0
+01_s034,01,659,689,the_hive,exterior,,,chapter,1,659s chapter: The Hive Exterior,,,round towers seen from the road and the covered walkway,22,9
+01_s035,01,690,709,the_hive,atrium,,,chapter,1,690s chapter: The Hive Interior,,,atrium with curved balconies,16,4
+01_s036,01,710,769,the_hive,classrooms,,,chapter+sign,4,710s chapter: The Hive Classrooms; 715s sign: LHS TR+; 722s sign: LHS TR+; 726s sign: LHS TR+,,,"classroom doors, balcony corridor and stairwell",49,11
+01_s037,01,770,783,the_hive,atrium,,,propagated,1,770-783s match: same view as 766-769 s,,,atrium seen from a balcony,14,0
+01_s038,01,784,809,the_hive,ground_floor,,,chapter,1,784s chapter: The Hive Ground Floor,,,ground floor under the towers,26,0
+01_s039,01,810,843,the_hive,exterior,,,chapter,1,784s chapter: The Hive Ground Floor,,,paved forecourt and the towers from outside,22,12
+01_s040,01,844,848,gaia,exterior,,,chapter,1,844s chapter: Gaia,,,ramp and covered link outside a timber building,4,1
+01_s041,01,849,852,unknown,,,,,0,,,filmed at Gaia but the picture shows the Hive,round towers seen from beside the timber building,2,2
+01_s042,01,853,856,gaia,exterior,,,chapter,1,844s chapter: Gaia,,,timber building front and plants,3,1
+01_s043,01,857,904,gaia,interior,,,chapter,1,844s chapter: Gaia,,,timber corridors and open study areas,33,15
+01_s044,01,905,1012,gaia,interior,,,human,1,905-1012s human: inside Gaia up to the exit door,,,timber hall with lattice screens then seminar room doors,99,9
+01_s045,01,1013,1018,unknown,,,gaia,,0,,,,covered ramp from the timber building down to the road,6,0
+01_s046,01,1019,1031,bus_stop_academic_bldg_sth,,,,chapter,1,1019s chapter: Wooden Bus Stop,,,timber bus stop beside a road,12,1
+01_s047,01,1032,1032,unknown,,,,,0,,,,transition flash,0,1
+01_s048,01,1033,1047,the_hive,exterior,,,propagated,1,1033-1047s match: same view as 835-836 s,,,closing still of the round towers from the road,1,14
 09_s001,09,0,3,unknown,,,,,0,,,,black opening,0,16
 09_s002,09,4,42,the_hive,exterior,,,narration+propagated,1,15-41s narration: caption card THE HIVE,,views at yaw 180 and 270 face away from the building,round towers and the road in front,17,139
 09_s003,09,43,65,the_hive,atrium,,,narration+propagated,1,47-49s narration: caption: Wifi access throughout The Hive,,,ground floor of the atrium with a cafe and shop,7,85
@@ -73,7 +80,7 @@ segment_id,video_id,start_sec,end_sec,place_id,zone,level,suggested_place_id,sou
 17_s002,17,5,18,yunnan_garden,,,,chapter,1,5s chapter: Yunnan Gardens,,,pavilion with red pillars and garden plants,5,9
 17_s003,17,19,20,yunnan_garden,waterfall,,,narration,1,19s narration: there's also a waterfall,,,small rock waterfall behind a railing,0,2
 17_s004,17,21,37,shhk,,,,chapter+sign,4,21s chapter: SHHK; 22s sign: School of Humanities; 26-28s sign: School of Humanities; 34-37s sign: School of Social Sciences,,,white building with the school names on it,9,8
-17_s005,17,38,56,unknown,,,,,0,,,a shop never proves the building,LiHO drinks shop in a glass-walled space,6,13
+17_s005,17,38,56,shhk,,,,human,1,38-56s human: LiHO shop in SHHK,,,LiHO drinks shop in a glass-walled space,6,13
 17_s006,17,57,70,shhk,,1,,propagated+sign,2,"57s sign: UNDERGRADUATE EDUCATION OFFICE, SHHK-01-02; 58-68s sign: School of Social Sciences on the wall",door plate SHHK-01-02,,office entrance with timber slats,7,7
 17_s007,17,71,80,the_hive,exterior,,,chapter,1,71s chapter: The Hive,,,round towers from the road,6,4
 17_s008,17,81,103,the_hive,atrium,,,chapter,2,71s chapter: The Hive; 94s narration: you can see the eight levels,,,ground floor and the view up the atrium,12,11
@@ -88,26 +95,28 @@ segment_id,video_id,start_sec,end_sec,place_id,zone,level,suggested_place_id,sou
 17_s017,17,221,231,south_spine,food_court,,,propagated+sign,1,229-231s sign: Fine Food @South Spine,,,outdoor blue seating then the food court hall,11,0
 17_s018,17,232,262,south_spine,food_court,,,chapter,1,"206s chapter: South Spine (directions, food court, Chicha)",,,food court stalls and seating,18,13
 17_s019,17,263,267,south_spine,food_court,,,narration,1,263s narration: on-screen: walking from South Spine to North Spine,,,food court seating,3,2
-17_s020,17,268,279,south_spine,,,,narration+propagated,1,263s narration: on-screen: walking from South Spine to North Spine,,,brick walkway beside a car park,5,7
-17_s021,17,280,297,unknown,,,,,0,,,,"fast walk through a corridor, lift, bench hall and covered walkway",11,7
-17_s022,17,298,309,unknown,,,north_spine,,0,,,looks like the walkway in video 01 at 345-386 s,covered walkway beside a car park,6,6
-17_s023,17,310,316,north_spine,retail,,,propagated+sign,1,311s sign: NORTH SPINE PLAZA on the wall,,,shop corridor with striped floor,4,3
-17_s024,17,317,339,north_spine,booklink,,,chapter,1,"317s chapter: North Spine (Booklink, supermarket)",,,bookshop front and shelves,12,11
-17_s025,17,340,345,north_spine,retail,,,chapter,1,"317s chapter: North Spine (Booklink, supermarket)",,,plaza beside the supermarket window,6,0
-17_s026,17,346,362,north_spine,supermarket,,,chapter,1,"317s chapter: North Spine (Booklink, supermarket)",,,supermarket front and aisles,10,7
-17_s027,17,363,382,north_spine,food_court,,,chapter,1,363s chapter: North Spine food court,,,Koufu entrance and food stalls,14,6
-17_s028,17,383,407,lwn_library,,,,propagated+sign,1,383-397s sign: LEE WEE NAM LIBRARY on the building,,,stairs up to the library entrance,8,17
-17_s029,17,408,417,lwn_library,,,,chapter,1,383s chapter: Lee Wee Nam Library,,,curved white balconies inside the library,10,0
-17_s030,17,418,421,north_spine,aia_canopy,,,narration+sign,2,418-419s narration: on-screen: walking from North Spine to The Arc; 420s sign: AIA CANOPY,,,stage and seating under the roof,3,1
-17_s031,17,422,435,unknown,,,,,0,,,,"fast walk over a covered bridge, bus stop and road",13,1
-17_s032,17,436,475,the_arc,,,,chapter+sign,3,"436s chapter: The Arc; 458-466s sign: Opening of The Arc, plaque; 449-453s narration: LHN TR+34 ... it is probably here",,,round courtyard with a pond and planted island,20,20
-17_s033,17,476,489,unknown,,,,,0,,,,fast walk along covered walkways towards NIE,10,4
-17_s034,17,490,493,unknown,,,,,0,,,,selfie with a title,0,4
-17_s035,17,494,498,north_spine,booklink,,,propagated,1,494-498s match: same shop interior as 332-338 s,,,outtake in the bookshop,2,3
-17_s036,17,499,515,unknown,,,the_hive,,0,,,probably a tutorial room door in the Hive but nothing names it,outtake at a dark classroom door,3,14
-17_s037,17,516,522,north_spine,food_court,,,propagated,1,516-522s match: same stalls and signs as 374-378 s,,,outtake in the food court,1,6
-17_s038,17,523,524,unknown,,,,,0,,,a shop never proves the building,LiHO shop sign,0,2
-17_s039,17,525,528,the_hive,exterior,,,propagated,1,525-528s match: same view as 72-73 s,,,outtake in front of the round towers,1,3
-17_s040,17,529,533,north_spine,food_court,,,narration,2,532-533s narration: on-screen: at the North Spine Food Court; 529-531s match: same view as 363-366 s,,,outtake at the Koufu entrance,3,2
-17_s041,17,534,536,the_hive,classrooms,,,propagated,1,534-536s match: same room as 126-131 s,,,outtake in the round-table classroom,1,2
-17_s042,17,537,538,south_spine,food_court,,,propagated,1,537-538s match: same counter as 248-249 s,,,outtake at a drinks counter with end text,1,1
+17_s020,17,268,279,south_spine,basement_carpark,,,human,1,268-279s human: basement car park walkway where people walk and study,,"same walkway as video 01 at 556-559 s, which has a LEVEL B3 sign, but no level sign in this video",brick walkway beside a car park with study benches,5,7
+17_s021,17,280,285,south_spine,,,,human,1,280-285s human: way out of South Spine,,,brick corridor and a lift,5,1
+17_s022,17,286,291,south_spine,coffee_faculty,,,human,1,286-291s human: same bench hall as video 01 at 418-435 s,,,bench hall with a cream floor,2,4
+17_s023,17,292,297,unknown,,,north_spine,,0,,,looks like the walkway in video 01 at 399-403 s,striped floor and covered walkway with a blue ceiling,4,2
+17_s024,17,298,309,unknown,,,north_spine,,0,,,looks like the walkway in video 01 at 345-386 s,covered walkway beside a car park,6,6
+17_s025,17,310,316,north_spine,retail,,,propagated+sign,1,311s sign: NORTH SPINE PLAZA on the wall,,,shop corridor with striped floor,4,3
+17_s026,17,317,339,north_spine,booklink,,,chapter,1,"317s chapter: North Spine (Booklink, supermarket)",,,bookshop front and shelves,12,11
+17_s027,17,340,345,north_spine,retail,,,chapter,1,"317s chapter: North Spine (Booklink, supermarket)",,,plaza beside the supermarket window,6,0
+17_s028,17,346,362,north_spine,supermarket,,,chapter,1,"317s chapter: North Spine (Booklink, supermarket)",,,supermarket front and aisles,10,7
+17_s029,17,363,382,north_spine,food_court,,,chapter,1,363s chapter: North Spine food court,,,Koufu entrance and food stalls,14,6
+17_s030,17,383,407,lwn_library,,,,propagated+sign,1,383-397s sign: LEE WEE NAM LIBRARY on the building,,,stairs up to the library entrance,8,17
+17_s031,17,408,417,lwn_library,,,,chapter,1,383s chapter: Lee Wee Nam Library,,,curved white balconies inside the library,10,0
+17_s032,17,418,421,north_spine,aia_canopy,,,narration+sign,2,418-419s narration: on-screen: walking from North Spine to The Arc; 420s sign: AIA CANOPY,,,stage and seating under the roof,3,1
+17_s033,17,422,435,unknown,,,,,0,,,,"fast walk over a covered bridge, bus stop and road",13,1
+17_s034,17,436,475,the_arc,,,,chapter+sign,3,"436s chapter: The Arc; 458-466s sign: Opening of The Arc, plaque; 449-453s narration: LHN TR+34 ... it is probably here",,,round courtyard with a pond and planted island,20,20
+17_s035,17,476,489,unknown,,,,,0,,,,fast walk along covered walkways towards NIE,10,4
+17_s036,17,490,493,unknown,,,,,0,,,,selfie with a title,0,4
+17_s037,17,494,498,north_spine,booklink,,,propagated,1,494-498s match: same shop interior as 332-338 s,,,outtake in the bookshop,2,3
+17_s038,17,499,515,the_hive,classrooms,,,human,1,499-515s human: classroom door of the Hive,,,outtake at a dark classroom door with a keypad,3,14
+17_s039,17,516,522,north_spine,food_court,,,propagated,1,516-522s match: same stalls and signs as 374-378 s,,,outtake in the food court,1,6
+17_s040,17,523,524,shhk,,,,human,1,523-524s human: LiHO shop in SHHK,,,LiHO shop sign,0,2
+17_s041,17,525,528,the_hive,exterior,,,propagated,1,525-528s match: same view as 72-73 s,,,outtake in front of the round towers,1,3
+17_s042,17,529,533,north_spine,food_court,,,narration,2,532-533s narration: on-screen: at the North Spine Food Court; 529-531s match: same view as 363-366 s,,,outtake at the Koufu entrance,3,2
+17_s043,17,534,536,the_hive,classrooms,,,propagated,1,534-536s match: same room as 126-131 s,,,outtake in the round-table classroom,1,2
+17_s044,17,537,538,south_spine,food_court,,,propagated,1,537-538s match: same counter as 248-249 s,,,outtake at a drinks counter with end text,1,1

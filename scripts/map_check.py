@@ -58,7 +58,7 @@ def main():
             out.append(f"  {t1:>4}-{t2:<4}s {d:4.0f} m in {dt:3} s = {v:3.1f} m/s, {cut} cuts  {verdict:12} | {a} -> {b}")
         out.append("")
         draw(vid, osm, shapes, geo)
-    out.append("FINDINGS (proposals only, no label has been changed)")
+    out.append("FINDINGS (label before -> label after, approved by the user)")
     for f in notes["findings"]:
         out.append(f"  {f['video']} at {f['t'][0]}-{f['t'][1]} s: {f['now']} -> {f['proposed']}. {f['why']}")
     (ROOT / load_config()["paths"]["reports"] / "map_check.txt").write_text("\n".join(out) + "\n", encoding="utf-8", newline="\n")
