@@ -1,0 +1,9 @@
+set,mode,photos,seconds_median,seconds_p95,confident,not_sure,not_ntu,first_right,top3_right,confident_right,confident_wrong_photos
+ntu_held_back,photo_only,423,0.388,0.461,0.5745,0.331,0.0946,0.7683,0.8794,0.9383,15.0
+ntu_held_back,photo_and_text,423,0.476,0.664,0.5816,0.3286,0.0898,0.7825,0.8842,0.939,15.0
+ntu_video_17,photo_only,240,0.379,0.544,0.5,0.4208,0.0792,0.8417,0.8875,0.9917,1.0
+ntu_video_17,photo_and_text,240,0.561,0.772,0.5167,0.4083,0.075,0.8583,0.9042,0.9919,1.0
+non_ntu_lookalike,photo_only,500,0.374,0.395,0.002,0.184,0.814,,,,
+non_ntu_lookalike,photo_and_text,500,0.439,0.5,0.002,0.184,0.814,,,,
+non_ntu_other,photo_only,500,0.363,0.407,0.002,0.096,0.902,,,,
+non_ntu_other,photo_and_text,500,0.433,0.497,0.002,0.096,0.902,,,,

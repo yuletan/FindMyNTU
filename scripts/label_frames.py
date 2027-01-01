@@ -43,7 +43,7 @@ def video_rows(vid, video, timeline):
         rows.append({
             "frame_path": f"{folder}/{vid}/{f.name}", "video_id": vid, "source_url": video["source_url"],
             "upload_date": video["upload_date"], "timestamp_sec": f.sec, "yaw": f.yaw,
-            **label_frame(f.sec, f.reason, seg, sid, timeline, CFG["labelling"]),
+            **label_frame(f.sec, f.reason, seg, sid, timeline, CFG["labelling"], f.yaw),
             "sharpness_score": f.sharpness, "person_coverage_pct": f.person_pct, "human_verified": False,
             "phash": f.phash, "split": "test" if vid in CFG["test_videos"] else "train",
             "pipeline_version": CFG["pipeline_version"], "reject_reason": f.reason})

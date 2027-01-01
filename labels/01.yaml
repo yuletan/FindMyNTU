@@ -17,6 +17,9 @@ signs:
   - [402, 403, direction, "HALL A / HALL B ENTRANCE"]
   - [437, 437, direction, "South Academic Complex TR 88-96"]
   - [574, 577, direction, "@South Spine (poster)"]
+# What the user confirmed for single stretches inside a segment. Wins over the segment.
+confirmed:
+  - {t: [747, 750], place: shhk, see: the white and grey college building, seen through the stairwell of the Hive}
 segments:
   - {t: [0, 2], place: the_hive, zone: exterior, why: [[[0, 2], match, same view as 835-836 s]], see: preview shot of the round towers from the road}
   - {t: [3, 8], place: the_hive, zone: atrium, why: [[3, match, same view as 763 s], [[4, 6], match, same view as 766 s], [[7, 8], match, same view as 777-779 s]], see: preview shots of curved balconies around the atrium}

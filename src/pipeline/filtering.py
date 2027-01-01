@@ -80,7 +80,7 @@ def measure(path):
     face = [(_pct([d.bounding_box], w, h), _inside(d.bounding_box, people)) for d in faces.detect(frame).detections]
     m = re.search(r"_(\d+)s(?:_yaw(\d+))?$", path.stem)
     return {
-        "name": path.name, "sec": int(m[1]), "yaw": m[2] or "",
+        "name": path.name, "sec": int(m[1]) if m else "", "yaw": m[2] or "" if m else "",   # photos have no time
         "luma": round(float(gray.mean()), 1), "contrast": round(float(gray.std()), 1),
         "sharpness": round(float(cv2.Laplacian(gray, cv2.CV_64F).var()), 1),
         "blur_effect": round(blur_effect(gray), 3),

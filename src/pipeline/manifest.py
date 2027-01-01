@@ -15,7 +15,7 @@ COLUMNS = [
 ]
 LABEL_COLUMNS = ["place_id", "zone", "level", "label_source", "label_confidence", "human_verified"]
 CONFIDENCE = {"human": "high", "sign": "high", "chapter": "medium", "narration": "medium",
-              "propagated": "medium", "guess": "low"}
+              "propagated": "medium", "folder": "medium", "guess": "low"}
 
 
 def load(path):

@@ -36,6 +36,11 @@ def load_places():
     return places
 
 
+def load_shops():
+    """Return {zone: [shop names as written on signs]}."""
+    return _yaml("places.yaml")["shops"]
+
+
 def load_videos():
     return {v["video_id"]: v for v in _yaml("videos.yaml")}
 

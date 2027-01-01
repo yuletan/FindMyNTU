@@ -2,6 +2,10 @@
 cuts: [42.27, 65.93, 87.57, 105.27, 122.37, 130.27, 138.10]
 whole_video: "360-degree VR video tour of The Hive at NTU Singapore (title); every caption card describes this building"
 signs: []
+# What the user confirmed for one view inside a segment. Wins over the segment.
+confirmed:
+  - {t: [4, 42], yaw: "090", place: shhk, see: path beside the white and grey college building}
+  - {t: [139, 149], yaw: "090", place: shhk, see: the white and grey college building at night}
 segments:
   - {t: [0, 3], place: unknown, why: [], see: black opening}
   - {t: [4, 42], place: the_hive, zone: exterior, why: [[[15, 41], narration, "caption card THE HIVE"]], see: round towers and the road in front, note: views at yaw 180 and 270 face away from the building}

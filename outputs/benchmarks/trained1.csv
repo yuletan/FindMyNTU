@@ -1,0 +1,33 @@
+set,mode,method,photos,confident,not_sure,not_ntu,first_right,top3_right,confident_right,confident_wrong_photos
+ntu_held_back,photo_and_text,now,424,0.5825,0.3278,0.0896,0.783,0.8844,0.9393,15.0
+ntu_held_back,photo_only,now,424,0.5755,0.3302,0.0943,0.7689,0.8797,0.9385,15.0
+ntu_video_17,photo_and_text,now,240,0.5167,0.4083,0.075,0.8583,0.9042,0.9919,1.0
+ntu_video_17,photo_only,now,240,0.5,0.4208,0.0792,0.8417,0.8875,0.9917,1.0
+non_ntu_lookalike,photo_and_text,now,500,0.002,0.184,0.814,,,,
+non_ntu_lookalike,photo_only,now,500,0.002,0.184,0.814,,,,
+non_ntu_other,photo_and_text,now,500,0.002,0.096,0.902,,,,
+non_ntu_other,photo_only,now,500,0.002,0.096,0.902,,,,
+ntu_held_back,photo_only,classifier,424,0.2995,0.3467,0.3538,0.7689,0.8679,0.9764,3.0
+ntu_held_back,photo_and_text,classifier,424,0.3184,0.3491,0.3325,0.7783,0.875,0.9704,4.0
+ntu_video_17,photo_only,classifier,240,0.1417,0.4667,0.3917,0.8042,0.9,1.0,0.0
+ntu_video_17,photo_and_text,classifier,240,0.1792,0.4667,0.3542,0.8042,0.9125,1.0,0.0
+non_ntu_lookalike,photo_only,classifier,500,0.002,0.062,0.936,,,,
+non_ntu_lookalike,photo_and_text,classifier,500,0.002,0.062,0.936,,,,
+non_ntu_other,photo_only,classifier,500,0.0,0.042,0.958,,,,
+non_ntu_other,photo_and_text,classifier,500,0.0,0.042,0.958,,,,
+ntu_held_back,photo_only,trained match,424,0.6297,0.2807,0.0896,0.7995,0.8892,0.9288,19.0
+ntu_held_back,photo_and_text,trained match,424,0.6321,0.2877,0.0802,0.8113,0.8915,0.9328,18.0
+ntu_video_17,photo_only,trained match,240,0.5208,0.3875,0.0917,0.8417,0.8875,1.0,0.0
+ntu_video_17,photo_and_text,trained match,240,0.5292,0.3875,0.0833,0.8542,0.9,1.0,0.0
+non_ntu_lookalike,photo_only,trained match,500,0.008,0.198,0.794,,,,
+non_ntu_lookalike,photo_and_text,trained match,500,0.008,0.198,0.794,,,,
+non_ntu_other,photo_only,trained match,500,0.002,0.108,0.89,,,,
+non_ntu_other,photo_and_text,trained match,500,0.002,0.108,0.89,,,,
+ntu_held_back,photo_only,"now, new cutoffs",424,0.6108,0.2948,0.0943,0.7689,0.8797,0.9537,12.0
+ntu_held_back,photo_and_text,"now, new cutoffs",424,0.6156,0.2948,0.0896,0.783,0.8844,0.954,12.0
+ntu_video_17,photo_only,"now, new cutoffs",240,0.5958,0.325,0.0792,0.8417,0.8875,0.993,1.0
+ntu_video_17,photo_and_text,"now, new cutoffs",240,0.6083,0.3167,0.075,0.8583,0.9042,0.9932,1.0
+non_ntu_lookalike,photo_only,"now, new cutoffs",500,0.008,0.18,0.812,,,,
+non_ntu_lookalike,photo_and_text,"now, new cutoffs",500,0.008,0.18,0.812,,,,
+non_ntu_other,photo_only,"now, new cutoffs",500,0.008,0.09,0.902,,,,
+non_ntu_other,photo_and_text,"now, new cutoffs",500,0.008,0.09,0.902,,,,

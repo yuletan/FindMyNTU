@@ -1,0 +1,55 @@
+{
+  "name": "v1",
+  "date": "2026-12-31",
+  "computer": "AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD, no GPU",
+  "reference_images": 2867,
+  "reference_places": 71,
+  "settings": {
+    "confident_min": 0.25,
+    "confident_lead": 0.03,
+    "not_ntu_below": 0.15
+  },
+  "load_seconds": 6.5,
+  "sets": {
+    "ntu_held_back": {
+      "photos": 424,
+      "seconds_median": 0.311,
+      "seconds_p95": 0.321,
+      "confident": 0.5755,
+      "not_sure": 0.3302,
+      "not_ntu": 0.0943,
+      "first_right": 0.7689,
+      "top3_right": 0.8797,
+      "confident_right": 0.9385,
+      "confident_wrong_photos": 15
+    },
+    "ntu_video_17": {
+      "photos": 240,
+      "seconds_median": 0.331,
+      "seconds_p95": 0.442,
+      "confident": 0.5,
+      "not_sure": 0.4208,
+      "not_ntu": 0.0792,
+      "first_right": 0.8417,
+      "top3_right": 0.8875,
+      "confident_right": 0.9917,
+      "confident_wrong_photos": 1
+    },
+    "non_ntu_lookalike": {
+      "photos": 500,
+      "seconds_median": 0.32,
+      "seconds_p95": 0.473,
+      "confident": 0.002,
+      "not_sure": 0.184,
+      "not_ntu": 0.814
+    },
+    "non_ntu_other": {
+      "photos": 500,
+      "seconds_median": 0.456,
+      "seconds_p95": 0.509,
+      "confident": 0.002,
+      "not_sure": 0.096,
+      "not_ntu": 0.902
+    }
+  }
+}

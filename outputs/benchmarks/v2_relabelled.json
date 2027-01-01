@@ -1,0 +1,155 @@
+{
+  "name": "v2_relabelled",
+  "date": "2027-01-01",
+  "computer": "AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD, no GPU",
+  "reference_images": 2868,
+  "reference_places": 71,
+  "settings": {
+    "version": "v2",
+    "confident_min": 0.25,
+    "confident_lead": 0.03,
+    "not_ntu_below": 0.15,
+    "text_strong": 0.15,
+    "text_weak": 0.02,
+    "text_min_score": 0.8,
+    "collage_min": 0.2,
+    "part_min": 0.25,
+    "detail_places": 10,
+    "detail_photos": 5,
+    "detail_min_similarity": 0.65,
+    "detail_weight": 0.2,
+    "with_details": {
+      "not_ntu_below": 0.414,
+      "confident_min": 0.614,
+      "confident_lead": 0.2,
+      "text_strong": 0.6,
+      "text_weak": 0.06
+    }
+  },
+  "load_seconds": 7.8,
+  "load_reader_seconds": 1.0,
+  "results": [
+    {
+      "set": "ntu_held_back",
+      "mode": "photo_only",
+      "photos": 423,
+      "seconds_median": 0.388,
+      "seconds_p95": 0.461,
+      "confident": 0.5745,
+      "not_sure": 0.331,
+      "not_ntu": 0.0946,
+      "first_right": 0.7683,
+      "top3_right": 0.8794,
+      "confident_right": 0.9383,
+      "confident_wrong_photos": 15
+    },
+    {
+      "set": "ntu_held_back",
+      "mode": "photo_and_text",
+      "photos": 423,
+      "seconds_median": 0.476,
+      "seconds_p95": 0.664,
+      "confident": 0.5816,
+      "not_sure": 0.3286,
+      "not_ntu": 0.0898,
+      "first_right": 0.7825,
+      "top3_right": 0.8842,
+      "confident_right": 0.939,
+      "confident_wrong_photos": 15
+    },
+    {
+      "set": "ntu_video_17",
+      "mode": "photo_only",
+      "photos": 240,
+      "seconds_median": 0.379,
+      "seconds_p95": 0.544,
+      "confident": 0.5,
+      "not_sure": 0.4208,
+      "not_ntu": 0.0792,
+      "first_right": 0.8417,
+      "top3_right": 0.8875,
+      "confident_right": 0.9917,
+      "confident_wrong_photos": 1
+    },
+    {
+      "set": "ntu_video_17",
+      "mode": "photo_and_text",
+      "photos": 240,
+      "seconds_median": 0.561,
+      "seconds_p95": 0.772,
+      "confident": 0.5167,
+      "not_sure": 0.4083,
+      "not_ntu": 0.075,
+      "first_right": 0.8583,
+      "top3_right": 0.9042,
+      "confident_right": 0.9919,
+      "confident_wrong_photos": 1
+    },
+    {
+      "set": "non_ntu_lookalike",
+      "mode": "photo_only",
+      "photos": 500,
+      "seconds_median": 0.374,
+      "seconds_p95": 0.395,
+      "confident": 0.002,
+      "not_sure": 0.184,
+      "not_ntu": 0.814
+    },
+    {
+      "set": "non_ntu_lookalike",
+      "mode": "photo_and_text",
+      "photos": 500,
+      "seconds_median": 0.439,
+      "seconds_p95": 0.5,
+      "confident": 0.002,
+      "not_sure": 0.184,
+      "not_ntu": 0.814
+    },
+    {
+      "set": "non_ntu_other",
+      "mode": "photo_only",
+      "photos": 500,
+      "seconds_median": 0.363,
+      "seconds_p95": 0.407,
+      "confident": 0.002,
+      "not_sure": 0.096,
+      "not_ntu": 0.902
+    },
+    {
+      "set": "non_ntu_other",
+      "mode": "photo_and_text",
+      "photos": 500,
+      "seconds_median": 0.433,
+      "seconds_p95": 0.497,
+      "confident": 0.002,
+      "not_sure": 0.096,
+      "not_ntu": 0.902
+    }
+  ],
+  "changes": {
+    "ntu_held_back": {
+      "verdict_changed": 5,
+      "photos_with_strong_text": 23,
+      "photos_with_weak_text": 22,
+      "wrong_to_right": 6,
+      "right_to_wrong": 0
+    },
+    "ntu_video_17": {
+      "verdict_changed": 5,
+      "photos_with_strong_text": 25,
+      "photos_with_weak_text": 3,
+      "wrong_to_right": 4,
+      "right_to_wrong": 0
+    },
+    "non_ntu_lookalike": {
+      "verdict_changed": 0,
+      "photos_with_strong_text": 0,
+      "photos_with_weak_text": 3
+    },
+    "non_ntu_other": {
+      "verdict_changed": 0,
+      "photos_with_strong_text": 0,
+      "photos_with_weak_text": 0
+    }
+  }
+}

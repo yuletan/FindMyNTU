@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="local">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FindMyNTU</title>
+<link rel="icon" href="data:,">
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#f4f6f7, #14181b); --card: light-dark(#fff, #1e2428); --ink: light-dark(#16212b, #e8edf0);
+  --soft: light-dark(#566470, #9fadb7); --line: light-dark(#d5dce1, #36414a); --accent: light-dark(#14507d, #7dbbe8);
+  --yes: light-dark(#17693f, #74d3a0); --maybe: light-dark(#875200, #f0bd64); --no: light-dark(#9c2f2f, #f39a94);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 "Segoe UI", system-ui, sans-serif; }
+main { max-width: 1080px; margin: 0 auto; padding: 28px 20px 60px; }
+h1 { margin: 0 0 18px; font-size: 26px; }
+h2, h3, p { margin: 0; }
+.soft { color: var(--soft); font-size: 14px; }
+#drop { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 200px; padding: 20px;
+  border: 2px dashed var(--line); border-radius: 12px; background: var(--card); text-align: center; cursor: pointer; }
+#drop:hover, body.over #drop { border-color: var(--accent); }
+#file:focus-visible + #drop { outline: 3px solid var(--accent); outline-offset: 3px; }
+#drop b { font-size: 18px; }
+#drop.small { min-height: 0; padding: 12px; }
+#file { position: absolute; opacity: 0; pointer-events: none; }
+#error { margin-top: 16px; color: var(--no); }
+#result { display: grid; grid-template-columns: 300px 1fr; gap: 28px; margin-top: 24px; align-items: start; }
+#yours { width: 100%; max-height: 420px; object-fit: contain; border-radius: 10px; background: var(--card); }
+#verdict { padding: 14px 18px; border-left: 5px solid var(--tone, var(--line)); border-radius: 8px; background: var(--card); }
+#verdict h2 { font-size: 21px; color: var(--tone, inherit); }
+.confident { --tone: var(--yes); } .not_sure { --tone: var(--maybe); } .not_ntu { --tone: var(--no); }
+#places { list-style: none; margin: 0; padding: 0; }
+#places li { padding: 18px 0; border-bottom: 1px solid var(--line); }
+#places li:last-child { border: 0; }
+.head { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; }
+.head h3 { font-size: 18px; }
+.score { font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
+.bar { position: relative; height: 8px; margin: 8px 0 12px; border-radius: 4px; background: var(--line); }
+.bar i { display: block; height: 100%; border-radius: 4px; background: var(--accent); }
+.bar u { position: absolute; top: -3px; width: 2px; height: 14px; background: var(--ink); }
+.photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.photos figure { margin: 0; }
+.photos img { display: block; width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 8px; background: var(--line); }
+.photos figcaption { font-size: 13px; color: var(--soft); }
+#text { margin-top: 18px; }
+#text h3 { font-size: 16px; margin-bottom: 6px; }
+#text ul { list-style: none; margin: 0; padding: 0; max-height: 300px; overflow-y: auto; }
+#text li { padding: 4px 0; overflow-wrap: anywhere; }
+#text li span { display: block; font-size: 13px; color: var(--soft); }
+#text .strong { font-weight: 600; } #text .strong span { color: var(--yes); font-weight: 400; }
+[hidden] { display: none !important; }
+@media (max-width: 760px) { #result { grid-template-columns: 1fr; gap: 18px; } #yours { max-height: 260px; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Where in NTU is this?</h1>
+  <input id="file" type="file" accept="image/*">
+  <label id="drop" for="file">
+    <b>Choose, drop or paste a photo</b>
+    <span class="soft">Ctrl+V works anywhere on this page. <span id="privacy">Your photo stays on this computer.</span></span>
+  </label>
+  <p id="error" role="alert" hidden></p>
+  <section id="result" hidden>
+    <div>
+      <img id="yours" alt="Your photo">
+      <div id="text" hidden><h3>Text found in the photo</h3><ul></ul></div>
+    </div>
+    <div>
+      <div id="verdict" role="status"><h2></h2><p></p></div>
+      <ol id="places"></ol>
+      <p class="soft" id="scale" hidden></p>
+    </div>
+  </section>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const SHARED = document.documentElement.dataset.mode === "shared";
+if (SHARED) $("privacy").textContent = "Your photo is sent through Cloudflare to the computer running this page. It is checked there and not saved.";
+const TEXT = {
+  confident: p => ["Confident", `This looks like ${p}.`],
+  not_sure: p => ["Not sure", `It could be ${p}. ${SHARED ? "See the other places below too." : "Compare the photos below."}`],
+  not_ntu: () => ["Probably not in NTU", "Nothing in the NTU photos matches well. These are only the closest ones."],
+};
+const CLUE = {
+  strong: p => `Strong clue: ${p}`,
+  weak: p => `Weak hint: ${p}`,
+  direction: p => `Not used: it may point to ${p}, or name several places`,
+};
+const FULL = 0.6;  // a score that fills the bar
+let latest = 0, preview;
+
+function el(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text) e.textContent = text;
+  return e;
+}
+
+function say(kind, title, text) {
+  $("verdict").className = kind;
+  $("verdict").children[0].textContent = title;
+  $("verdict").children[1].textContent = text;
+}
+
+function fail(text) {
+  $("result").hidden = true;
+  $("error").textContent = text;
+  $("error").hidden = false;
+}
+
+function showText(lines) {
+  const list = $("text").querySelector("ul"), order = ["strong", "weak", "direction", ""];
+  list.replaceChildren();
+  for (const x of [...lines].sort((a, b) => order.indexOf(a.kind) - order.indexOf(b.kind))) {
+    const li = el("li", x.kind, x.text);
+    if (x.kind) li.append(el("span", "", CLUE[x.kind](x.places.join(" or "))));
+    list.append(li);
+  }
+  if (!lines.length) list.append(el("li", "soft", "None"));
+  $("text").hidden = false;
+}
+
+function show(data) {
+  if (data.text) showText(data.text);
+  say(data.verdict, ...TEXT[data.verdict](data.places[0].name));
+  if (data.collage) {
+    const others = data.collage.others.map(x => x.name);
+    $("verdict").children[1].textContent += (data.collage.pictures ? ` This looks like a collage of ${data.collage.pictures} pictures. The answer is for the picture that matches best.` :
+      " The answer is for one part of the photo.") +
+      (others.length ? ` Other NTU places that may be in it: ${others.join(", ")}.` : "");
+  }
+  const t = data.thresholds;
+  for (const p of data.places) {
+    const li = el("li"), head = el("div", "head"), bar = el("div", "bar"), fill = el("i"), photos = el("div", "photos");
+    head.append(el("h3", "", p.name), el("span", "score", p.score ? p.score.toFixed(2) : "No photos to compare"));
+    fill.style.width = Math.max(0, Math.min(1, p.score / FULL)) * 100 + "%";
+    bar.append(fill);
+    for (const cut of [t.not_ntu_below, t.confident_min]) {
+      const mark = el("u");
+      mark.style.left = cut / FULL * 100 + "%";
+      bar.append(mark);
+    }
+    for (const x of p.photos) {
+      const fig = el("figure"), img = el("img"), link = el("a");
+      img.src = link.href = x.url;
+      link.target = "_blank";
+      img.alt = `Labelled photo of ${p.name}`;
+      link.append(img);
+      fig.append(link, el("figcaption", "", x.score.toFixed(2) + (x.zone ? " · " + x.zone : "")));
+      photos.append(fig);
+    }
+    li.append(head);
+    if (p.parent) li.append(el("p", "soft", "Part of " + p.parent));
+    li.append(bar);
+    if (p.photos.length) li.append(photos);
+    $("places").append(li);
+  }
+  $("scale").textContent = `Scores show how alike two photos are, not a percentage chance. The marks on each bar are the two cutoffs. Below ${t.not_ntu_below} means probably not in NTU. ` +
+    `Confident needs ${t.confident_min} or more, and a lead of ${t.confident_lead} over the second place.` +
+    (data.text?.some(x => x.kind === "strong" || x.kind === "weak") ? " The scores are for the photo alone. Text clues can also change the order and the result." : "");
+  if (data.second_look) $("scale").textContent += " This photo got a second look at small details, which can also change the order and the result.";
+  $("scale").hidden = false;
+}
+
+async function match(file) {
+  const mine = ++latest;
+  $("error").hidden = true;
+  $("places").replaceChildren();
+  $("scale").hidden = $("text").hidden = true;
+  if (!file) return fail("There is no image file there. Save the picture first, or copy the image itself.");
+  if (file.size > 30 * 1024 * 1024) return fail("This image is over 30 MB. Use a smaller one.");
+  if (preview) URL.revokeObjectURL(preview);
+  $("yours").src = preview = URL.createObjectURL(file);
+  $("result").hidden = false;
+  $("drop").classList.add("small");
+  say("", "Looking…", "Comparing with the NTU photos.");
+  try {
+    const r = await fetch("/api/match", { method: "POST", body: file });
+    const data = await r.json();
+    if (mine !== latest) return;  // a newer photo was given meanwhile
+    r.ok ? show(data) : fail(data.error);
+  } catch {
+    if (mine === latest) fail(SHARED ? "The page did not answer. It may have been turned off." : "The local server did not answer. Check that serve.py is still running.");
+  }
+}
+
+$("file").onchange = e => { if (e.target.files[0]) match(e.target.files[0]); e.target.value = ""; };
+addEventListener("paste", e => match(e.clipboardData.files[0]));
+addEventListener("dragover", e => { e.preventDefault(); document.body.classList.add("over"); });
+addEventListener("dragleave", e => { if (!e.relatedTarget) document.body.classList.remove("over"); });
+addEventListener("drop", e => { e.preventDefault(); document.body.classList.remove("over"); match(e.dataTransfer.files[0]); });
+</script>
+</body>
+</html>

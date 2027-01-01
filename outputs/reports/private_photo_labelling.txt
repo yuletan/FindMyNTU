@@ -1,0 +1,47 @@
+Private photo labels, and recheck of the video frame labels        2026-12-31
+============================================================================
+1. PHOTOS (3,363 photos, 150 folders)
+  usable 2,063 | dropped 1,300: food, menus, products and people 1,229; no spot shown or off campus 44; people fill the
+  picture 13; blurred 8; close-up 6
+  Of the usable ones:
+    train      1,414   label from the folder
+    holdout      424   label from the folder, kept back to test the model
+    review       141   the photo shows a different place from its folder, or comes from the campus-wide folder 2.
+                       My label is a guess that MegaLoc agrees with. Not used until confirmed.
+    unlabelled    84   place not clear
+  Folder-wide labels: labels/private_photos.yaml. Folder 2 ("Nanyang Technological University") covers the whole campus.
+  Review sheets: data/contact_sheets/private_photos_review_*.jpg
+
+2. OLD VIDEO FRAMES (121 stretches of video, compared with the photos; no label was changed)
+  Strong photo match (similarity 0.30 or more, right about 96% of the time between photos): 66 stretches, 58 agree.
+  The other 8, checked by eye:
+    video 01, 624-656 s   label right (South Spine food court); the last frame looks out at the Hive
+    video 09, 139-149 s   filmed between the Hive and SHHK; some directions of the 360 view show SHHK, not the Hive
+    video 01, 853 s       shows the Hive, labelled Gaia. A rejected frame, so not in training
+    five unknown stretches, see below
+  No kept frame was found with a wrong label. The 55 stretches without a strong match are not confirmed by the photos.
+  Two of the user's own labels, SHHK's LiHO shop and the South Spine car park, have no matching photo.
+
+  Proposed labels for unknown frames, for the user to confirm:
+    video 01, 15 s            gaia          same lounge as photo 77.30
+    video 01, 16 s            north_spine   Prime Supermarket hall, same view as photo 3.42
+    video 01, 657-658 s       the_hive      what the picture shows; it was filmed from South Spine
+    video 01, 849-853 s       the_hive      what the picture shows; it was filmed beside Gaia
+    video 17, 433-435 s       the_arc       same planter ramp as photo 40.80 (433 s matches; 434-435 s follow on)
+    video 17, 489 s           nie           same wall as photo 34.6, and a sign to NIE
+
+3. CAN THE IMAGES PLACE A NEW PHOTO? (nearest neighbour, nothing trained)
+  424 held-back photos, 60 places: first answer right 76.9%, right place in the first three 88.0%
+    if it answers only when similarity is 0.25 or more: answers 60% of photos, 93.0% right
+  video 17, 240 frames, 7 places: first answer right 84.2%, in the first three 88.8%
+  Limit: I corrected some photo labels after seeing their matches, so the photo figure may be slightly high.
+  Places that look alike or overlap: Yunnan Garden and Nanyang Lake (same waterfall); Crescent and Pioneer Halls;
+  Halls 12 and 13; Halls 8 to 11; Canteen 11 and the halls around it; bus stop signs.
+
+4. GAPS
+  71 of 76 places have training images. None: cceb, hall_1, hall_2, simtech, tan_chin_tuan_lt.
+  39 places have fewer than 10. Gaia holds 27% of the training images, North Spine 19%.
+
+5. TO DECIDE
+  New thresholds in config.yaml under `photos`, not yet approved: min_place_score 0.2, same_scene_min 0.8,
+  holdout_share 0.2, holdout_min_groups 4.

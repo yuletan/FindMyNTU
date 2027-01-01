@@ -1,0 +1,77 @@
+﻿place_id,name,aliases,status,train_photos,train_frames,photos_posted_2025_26,photos_posted_pre_2020,photo_median_posted_year,holdout_photos,holdout_correct,holdout_misses,holdout_acc_pct,holdout_acc_photos_only_pct,video17_frames,video17_correct,video17_acc_pct,priority,priority_reason,recommended_action
+bus_stop_academic_bldg_sth,Academic Building South bus stop,Academic Bldg Sth; Wooden Bus Stop,confirmed,0,12,0,0,,0,0,0,,,0,0,,P0,frames only; no photo references,Collect 20-40 recent photos; frames alone do not answer photo queries.
+cavr,Centre for Augmented and Virtual Reality,,checked,0,11,0,0,,0,0,0,,,0,0,,P0,frames only; no photo references,Collect 20-40 recent photos; frames alone do not answer photo queries.
+cceb,"School of Chemistry, Chemical Engineering and Biotechnology",CCEB; SCBE; Chemical and Biomedical Engineering Building,checked,0,0,0,0,,0,0,0,,,0,0,,P0,no reference images,Collect 20-40 recent diverse photos as first references.
+hall_1,Hall of Residence 1,Hall 1,checked,0,0,0,0,,0,0,0,,,0,0,,P0,no reference images,Collect 20-40 recent diverse photos as first references.
+hall_2,Hall of Residence 2,Hall 2,checked,0,0,0,0,,0,0,0,,,0,0,,P0,no reference images,Collect 20-40 recent diverse photos as first references.
+simtech,Singapore Institute of Manufacturing Technology,SIMTech,checked,0,0,0,0,,0,0,0,,,0,0,,P0,no reference images,Collect 20-40 recent diverse photos as first references.
+tan_chin_tuan_lt,Tan Chin Tuan Lecture Theatre,TCT-LT; 陈振传讲堂,confirmed,0,0,0,0,,0,0,0,,,0,0,,P0,no reference images,Collect 20-40 recent diverse photos as first references.
+south_spine,South Spine,South Academic Block,seed,49,198,27,4,2025.0,16,9,7,56.2,56.2,46,40,87.0,P1,holdout accuracy below 70%,High priority: cover missing sub-venues such as Luckin Coffee; 49 photos is below saturation.
+nanyang_lake,Nanyang Lake,Yunan Lake; 南大湖; 南洋湖,checked,30,0,3,0,2021.0,9,3,6,33.3,33.3,0,0,,P1,holdout accuracy below 70%,Misses mostly predicted as Yunnan Garden; collect distinct lake views.
+crescent_hall,Crescent Hall,,confirmed,14,0,1,3,2020.0,4,0,4,0.0,0.0,0,0,,P1,fewer than 20 photos; holdout accuracy below 70%,Top up with recent diverse photos; aim for 30-50.
+sbs,School of Biological Sciences,SBS,checked,21,0,3,4,2023.0,7,3,4,42.9,42.9,0,0,,P1,holdout accuracy below 70%,"Add recent photos, especially missing sub-venues; aim for 50-100."
+nanyang_executive_centre,Nanyang Executive Centre,NEC,confirmed,37,0,12,16,2022.0,12,8,4,66.7,66.7,0,0,,P1,holdout accuracy below 70%,"Add recent photos, especially missing sub-venues; aim for 50-100."
+bus_stop_hall_2,Hall 2 bus stop,,confirmed,6,0,0,1,2020.0,2,0,2,0.0,0.0,0,0,,P1,fewer than 20 photos; no photo refs posted in 2025-26,Top up with recent diverse photos; aim for 30-50.
+hall_14,Hall of Residence 14,Hall 14,confirmed,6,0,0,3,2019.5,2,0,2,0.0,0.0,0,0,,P1,fewer than 20 photos; no photo refs posted in 2025-26,Top up with recent diverse photos; aim for 30-50.
+hall_15,Hall of Residence 15,Hall 15,confirmed,6,0,1,0,2022.0,2,0,2,0.0,0.0,0,0,,P1,fewer than 20 photos,Top up with recent diverse photos; aim for 30-50.
+hall_16,Hall of Residence 16,Hall 16,confirmed,7,0,0,3,2021.0,2,0,2,0.0,0.0,0,0,,P1,fewer than 20 photos; no photo refs posted in 2025-26,Top up with recent diverse photos; aim for 30-50.
+spms,School of Physical and Mathematical Sciences,SPMS; MAS Atrium,checked,7,0,1,6,2019.0,2,0,2,0.0,0.0,0,0,,P1,fewer than 20 photos,Top up with recent diverse photos; aim for 30-50.
+wkwsci,Wee Kim Wee School of Communication and Information,WKWSCI; WKW,checked,7,0,3,3,2020.0,2,0,2,0.0,0.0,0,0,,P1,fewer than 20 photos,Top up with recent diverse photos; aim for 30-50.
+cee,School of Civil and Environmental Engineering,CEE,checked,8,0,0,6,2017.0,2,0,2,0.0,0.0,0,0,,P1,fewer than 20 photos; no photo refs posted in 2025-26,Top up with recent diverse photos; aim for 30-50.
+eee,School of Electrical and Electronic Engineering,EEE,checked,8,0,0,2,2021.0,2,0,2,0.0,0.0,0,0,,P1,fewer than 20 photos; no photo refs posted in 2025-26,Top up with recent diverse photos; aim for 30-50.
+hall_9,Hall of Residence 9,Hall 9,confirmed,8,0,5,2,2025.5,2,0,2,0.0,0.0,0,0,,P1,fewer than 20 photos,Top up with recent diverse photos; aim for 30-50.
+rtp,Research Techno Plaza,RTP,checked,8,0,0,0,2023.0,2,0,2,0.0,0.0,0,0,,P1,fewer than 20 photos; no photo refs posted in 2025-26,Top up with recent diverse photos; aim for 30-50.
+hall_6,Hall of Residence 6,Hall 6,checked,15,0,1,6,2023.0,4,2,2,50.0,50.0,0,0,,P1,fewer than 20 photos; holdout accuracy below 70%,Top up with recent diverse photos; aim for 30-50.
+ntuitive,NTUitive,NTU Innovation Centre,checked,16,0,2,2,2022.0,5,3,2,60.0,60.0,0,0,,P1,fewer than 20 photos; holdout accuracy below 70%,Top up with recent diverse photos; aim for 30-50.
+nanyang_musollah,Nanyang Musollah,,confirmed,4,0,4,0,2025.0,1,0,1,0.0,0.0,0,0,,P1,fewer than 20 photos,Top up with recent diverse photos; aim for 30-50.
+atmri,Air Traffic Management Research Institute,ATMRI,confirmed,5,0,0,0,2021.0,1,0,1,0.0,0.0,0,0,,P1,fewer than 20 photos; no photo refs posted in 2025-26,Top up with recent diverse photos; aim for 30-50.
+hall_10,Hall of Residence 10,Hall 10,confirmed,6,0,2,2,2023.0,1,0,1,0.0,0.0,0,0,,P1,fewer than 20 photos,Top up with recent diverse photos; aim for 30-50.
+hall_11,Hall of Residence 11,Hall 11,confirmed,6,0,0,2,2022.5,2,1,1,50.0,50.0,0,0,,P1,fewer than 20 photos; no photo refs posted in 2025-26,Top up with recent diverse photos; aim for 30-50.
+hall_12,Hall of Residence 12,Hall 12,confirmed,6,0,0,2,2022.0,2,1,1,50.0,50.0,0,0,,P1,fewer than 20 photos; no photo refs posted in 2025-26,Top up with recent diverse photos; aim for 30-50.
+hall_13,Hall of Residence 13,Hall 13,confirmed,6,0,1,4,2019.0,1,0,1,0.0,0.0,0,0,,P1,fewer than 20 photos,Top up with recent diverse photos; aim for 30-50.
+hall_8,Hall of Residence 8,Hall 8,confirmed,6,0,0,1,2023.0,2,1,1,50.0,50.0,0,0,,P1,fewer than 20 photos; no photo refs posted in 2025-26,Top up with recent diverse photos; aim for 30-50.
+canteen_4,Canteen 4,Food Court 4,confirmed,7,0,0,0,2024.0,2,1,1,50.0,50.0,0,0,,P1,fewer than 20 photos; no photo refs posted in 2025-26,Top up with recent diverse photos; aim for 30-50.
+hall_4,Hall of Residence 4,Hall 4,confirmed,7,0,1,0,2023.0,2,1,1,50.0,50.0,0,0,,P1,fewer than 20 photos,Top up with recent diverse photos; aim for 30-50.
+academic_building_north,Academic Building North,ABN; TUM Asia; DAAD Information Centre Singapore,confirmed,8,0,1,4,2019.5,2,1,1,50.0,50.0,0,0,,P1,fewer than 20 photos,Top up with recent diverse photos; aim for 30-50.
+computer_science,Computer Science and Engineering,CSE; School of Computer Science and Engineering; College of Computing and Data Science; CCDS,checked,8,0,2,1,2023.5,2,1,1,50.0,50.0,0,0,,P1,fewer than 20 photos,Top up with recent diverse photos; aim for 30-50.
+canteen_11,Canteen 11,Food Court 11,confirmed,9,0,3,0,2023.0,3,2,1,66.7,66.7,0,0,,P1,fewer than 20 photos,Top up with recent diverse photos; aim for 30-50.
+graduate_hall_1,Graduate Hall 1,,confirmed,9,0,2,7,2018.0,3,2,1,66.7,66.7,0,0,,P1,fewer than 20 photos,Top up with recent diverse photos; aim for 30-50.
+lwn_library,Lee Wee Nam Library,Lee Wee Nam Lib; 李伟南图书馆,seed,12,0,0,4,2022.5,3,2,1,66.7,66.7,18,17,94.4,P1,fewer than 20 photos; no photo refs posted in 2025-26,Top up with recent diverse photos; aim for 30-50.
+shhk,Singapore Hokkien Huay Kuan Building,"SHHK; SHHK Building; HASS; CoHASS Building; College of Humanities, Arts & Social Sciences; College of Humanities, Arts and Social Sciences; School of Humanities, Arts and Social Sciences; School of Social Sciences; School of Humanities",checked,13,6,1,5,2022.0,3,2,1,66.7,66.7,22,9,40.9,P1,fewer than 20 photos,Top up with recent diverse photos; aim for 30-50.
+university_health_service,University Health Service,UHS,confirmed,18,0,13,4,2026.0,5,4,1,80.0,80.0,0,0,,P1,fewer than 20 photos,Top up with recent diverse photos; aim for 30-50.
+hall_7,Hall of Residence 7,Hall 7,checked,1,0,1,0,2026.0,0,0,0,,,0,0,,P1,fewer than 20 photos,Top up with recent diverse photos; aim for 30-50.
+canteen_1,Canteen 1,Food Court 1,confirmed,2,0,2,0,2025.0,0,0,0,,,0,0,,P1,fewer than 20 photos,Top up with recent diverse photos; aim for 30-50.
+cceb_nanyang_link,CCEB at 21 Nanyang Link,,confirmed,3,0,2,0,2026.0,0,0,0,,,0,0,,P1,fewer than 20 photos,Top up with recent diverse photos; aim for 30-50.
+lee_kong_chian_lt,Lee Kong Chian Lecture Theatre,LKC-LT,checked,3,0,0,0,2020.0,0,0,0,,,0,0,,P1,fewer than 20 photos; no photo refs posted in 2025-26,Top up with recent diverse photos; aim for 30-50.
+rsis,S. Rajaratnam School of International Studies,RSIS,confirmed,3,0,1,1,2021.0,0,0,0,,,0,0,,P1,fewer than 20 photos,Top up with recent diverse photos; aim for 30-50.
+man_le_restaurant,Man Le Restaurant,,confirmed,4,0,4,0,2026.0,0,0,0,,,0,0,,P1,fewer than 20 photos,Top up with recent diverse photos; aim for 30-50.
+canteen_16,Canteen 16,Food Court 16,confirmed,5,0,0,1,2024.0,1,1,0,100.0,100.0,0,0,,P1,fewer than 20 photos; no photo refs posted in 2025-26,Top up with recent diverse photos; aim for 30-50.
+mse,School of Materials Science and Engineering,MSE,confirmed,5,0,1,1,2020.0,1,1,0,100.0,100.0,0,0,,P1,fewer than 20 photos,Top up with recent diverse photos; aim for 30-50.
+asian_school_environment,Asian School of the Environment,ASE; Earth Observatory of Singapore; EOS,confirmed,6,3,0,3,2019.0,1,1,0,100.0,100.0,0,0,,P1,fewer than 20 photos; no photo refs posted in 2025-26,Top up with recent diverse photos; aim for 30-50.
+bus_stop_blk_41,Blk 41 bus stop,,confirmed,6,0,0,0,2020.0,0,0,0,,,0,0,,P1,fewer than 20 photos; no photo refs posted in 2025-26,Top up with recent diverse photos; aim for 30-50.
+canteen_14,Canteen 14,Food Court 14,confirmed,6,0,0,0,2022.5,2,2,0,100.0,100.0,0,0,,P1,fewer than 20 photos; no photo refs posted in 2025-26,Top up with recent diverse photos; aim for 30-50.
+hall_3,Hall of Residence 3,Hall 3,confirmed,6,0,0,2,2021.0,1,1,0,100.0,100.0,0,0,,P1,fewer than 20 photos; no photo refs posted in 2025-26,Top up with recent diverse photos; aim for 30-50.
+hall_5,Hall of Residence 5,Hall 5,confirmed,6,0,0,6,2017.0,1,1,0,100.0,100.0,0,0,,P1,fewer than 20 photos; no photo refs posted in 2025-26,Top up with recent diverse photos; aim for 30-50.
+maple_residences,Maple Residences,,confirmed,7,0,0,0,2023.0,2,2,0,100.0,100.0,0,0,,P1,fewer than 20 photos; no photo refs posted in 2025-26,Top up with recent diverse photos; aim for 30-50.
+admin_building,Administration Building,,checked,8,0,3,2,2023.0,2,2,0,100.0,100.0,0,0,,P1,fewer than 20 photos,Top up with recent diverse photos; aim for 30-50.
+exam_hall_c,Exam Hall C,Hall C; Examination Hall C,checked,9,0,0,9,2019.0,0,0,0,,,0,0,,P1,fewer than 20 photos; no photo refs posted in 2025-26,Top up with recent diverse photos; aim for 30-50.
+andes_by_astons,ANDES by ASTONS,,confirmed,10,0,1,0,2023.0,3,3,0,100.0,100.0,0,0,,P1,fewer than 20 photos,Top up with recent diverse photos; aim for 30-50.
+bus_stop_nie_blk_2,NIE Blk 2 bus stop,,confirmed,10,0,0,0,2020.0,0,0,0,,,0,0,,P1,fewer than 20 photos; no photo refs posted in 2025-26,Top up with recent diverse photos; aim for 30-50.
+experimental_medicine,Experimental Medicine Building,Experimental Medical Building; Lee Kong Chian School of Medicine; LKCMedicine,checked,10,0,6,0,2025.0,1,1,0,100.0,100.0,0,0,,P1,fewer than 20 photos,Top up with recent diverse photos; aim for 30-50.
+learning_vision,Learning Vision (childcare centre),,confirmed,11,0,0,11,2018.0,3,3,0,100.0,100.0,0,0,,P1,fewer than 20 photos; no photo refs posted in 2025-26,Top up with recent diverse photos; aim for 30-50.
+canteen_9,Canteen 9,Food Court 9,confirmed,15,0,10,4,2025.0,4,4,0,100.0,100.0,0,0,,P1,fewer than 20 photos,Top up with recent diverse photos; aim for 30-50.
+graduate_hall_2,Graduate Hall 2,,confirmed,15,0,0,7,2020.0,4,4,0,100.0,100.0,0,0,,P1,fewer than 20 photos; no photo refs posted in 2025-26,Top up with recent diverse photos; aim for 30-50.
+canteen_2,Canteen 2,Food Court 2,confirmed,47,0,14,8,2022.0,15,12,3,80.0,80.0,0,0,,P2,20-49 photos,Coverage moderate or good; add only new views or missing sub-venues.
+nanyang_crescent_halls,Nanyang Crescent Halls,,confirmed,24,0,5,8,2022.0,7,5,2,71.4,85.7,0,0,,P2,20-49 photos,Coverage moderate or good; add only new views or missing sub-venues.
+pioneer_hall,Pioneer Hall,,confirmed,26,0,5,5,2021.0,8,6,2,75.0,75.0,0,0,,P2,20-49 photos,Coverage moderate or good; add only new views or missing sub-venues.
+nie,National Institute of Education,NIE,checked,39,0,4,14,2023.0,12,10,2,83.3,83.3,0,0,,P2,20-49 photos,Coverage moderate or good; add only new views or missing sub-venues.
+the_arc,The Arc,Learning Hub North; LHN,seed,31,0,2,10,2020.0,10,9,1,90.0,90.0,20,19,95.0,P2,20-49 photos,Coverage moderate or good; add only new views or missing sub-venues.
+nanyang_auditorium,Nanyang Auditorium,,checked,21,0,7,2,2022.0,6,6,0,100.0,100.0,0,0,,P2,20-49 photos,Coverage moderate or good; add only new views or missing sub-venues.
+chinese_heritage_centre,Chinese Heritage Centre,华裔馆,checked,47,0,10,14,2021.0,15,15,0,100.0,100.0,0,0,,P2,20-49 photos,Coverage moderate or good; add only new views or missing sub-venues.
+north_spine,North Spine,North Spine Plaza,seed,246,289,82,55,2023.0,81,71,10,87.7,86.4,55,49,89.1,P3,50+ photos,Diverse photos still help; cap frames around 75-100.
+the_hive,The Hive,Learning Hub South; LHS; UOB Innovation Hub; dim sum building,seed,76,202,30,16,2023.0,25,19,6,76.0,76.0,74,63,85.1,P3,50+ photos,"Holdout misses cluster in sub-venue aliases (UOB Innovation Hub/Library Outpost); add new views there, not more Hive frames."
+north_hill,North Hill,Binjai Hall; Tanjong Hall; Banyan Hall,checked,80,0,26,13,2022.0,26,23,3,88.5,92.3,0,0,,P3,50+ photos,Coverage moderate or good; add only new views or missing sub-venues.
+yunnan_garden,Yunnan Garden,Yunan Garden; 云南园,checked,64,0,14,0,2022.0,21,19,2,90.5,90.5,5,5,100.0,P3,50+ photos,Coverage moderate or good; add only new views or missing sub-venues.
+sports_recreation_centre,Sports and Recreation Centre,SRC; The Wave,confirmed,55,0,15,21,2021.0,18,17,1,94.4,94.4,0,0,,P3,50+ photos,Coverage moderate or good; add only new views or missing sub-venues.
+adm,"School of Art, Design and Media",ADM,checked,75,0,0,37,2020.0,25,24,1,96.0,96.0,0,0,,P3,50+ photos; no photo refs posted in 2025-26,Refresh with recent 2025-26 photos.
+gaia,Gaia,Wee Cho Yaw Plaza; Academic Building South; ABS,seed,50,732,15,0,2023.0,16,16,0,100.0,100.0,0,0,,P3,50+ photos,Saturated for photo queries (50 photos already 100%); do not add more frames.

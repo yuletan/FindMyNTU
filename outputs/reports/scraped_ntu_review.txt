@@ -1,0 +1,144 @@
+SCRAPED NTU IMAGES REVIEW
+2027-01-01
+============================================================================
+
+DECISION
+  Do not merge the scraped images into training_manifest.csv or change
+  config.yaml thresholds yet. The measured retrieval gain is real but small:
+  +3 correct holdout answers from 48 curated images, with no change on the
+  held-out video 17 set. If tried at all, use only selected_curated.csv as
+  extra MegaLoc references. Do not use the broader inclusive set or the
+  unverified zero-reference places.
+
+1. SOURCE TRIALS
+  Official NTU pages (best source):
+    Undergraduate halls:
+      https://www.ntu.edu.sg/life-at-ntu/accommodation/undergraduate-housing/detail/hall-{1..16}
+    Graduate halls:
+      https://www.ntu.edu.sg/life-at-ntu/accommodation/graduate-housing/detail/graduate-hall-{1,2}
+    Also: crescent-hall, pioneer-hall, binjai-hall, tanjong-hall, banyan-hall,
+    saraca-hall, tamarind-hall, sports-recreation-centre, nanyang-auditorium.
+    Images are building frontages, signs, entrances, but also bedrooms, pantries,
+    gyms, floorplans and renders. The HTML scan checks src, data-src, data-srcset,
+    data-bg and content attributes.
+
+  School pages (deprioritized):
+    cceb returned 200 but mostly staff portraits; cee contact page returned 404.
+    Other school pages were not useful for building exteriors.
+
+  Google Images: blocked by JS interstitial / captcha / Jina 429. Unusable.
+  Bing Images: very low yield; 815 rows, mostly title_mismatch or unrelated.
+  Baidu Images: usable via acjson; middleURL downloads first, ObjURL fallback.
+    Fixed JSON parsing for stray control characters/escapes.
+
+2. SCRAPED CANDIDATES
+  Manifest: data/scraped_ntu/candidates.csv
+    total rows        2270
+    downloaded         997   (baidu 691, official 297, bing 9)
+    title_mismatch    1254
+    failed_dl           19   (official 6, baidu 13)
+    places in manifest: 67
+
+  Filtering: data/scraped_ntu/candidates_filtered.csv
+    Input: 997 downloaded candidates; same photo-quality, pHash dedupe, MegaLoc
+    and SigLIP place rules as the main pipeline. No production threshold changed.
+    auto_keep  32
+    review    119
+    reject    846
+    Places with any auto_keep or review: 32
+
+    By engine:
+      engine     auto_keep  review  reject
+      official          18      50     229
+      baidu             12      69     610
+      bing               2       0       7
+
+3. VISUAL REVIEW NOTES
+  Official pages contain reusable but noisy building/interior images. Several
+  auto-keeps were excluded after viewing:
+    1f21e793996a5b81  canteen_11  title says Canteen 2; wrong place
+    4c9a9604c5fc61ab  hall_9      file is hall-8-pantry reused on the Hall 9 page
+    d5294cf5e16a2ec0  lwn_library low-resolution/person image
+    106bd1a41b165423  lwn_library text overlay
+    08b7f6cdfa997f1e  hall_8      canteen interior, not the hall
+    cc88c984e2516646  lwn_library 4-panel collage
+    646bece5d018e833  maple_residences text-overlay poster
+
+  Zero-reference places were not reliably resolved:
+    cceb candidates are generic Hive/North Spine/Gaia photos.
+    tan_chin_tuan_lt and simtech candidates are generic or unrelated.
+    hall_1 and hall_2 now have credible official imagery but need confirmation.
+
+4. SELECTED SETS
+  data/scraped_ntu/selected_curated.csv
+    48 rows, 24 places: official building/signage/entrance images plus strong
+    Baidu/Bing auto-keeps; excludes the folders above and floorplans/renders.
+
+  data/scraped_ntu/selected_inclusive.csv
+    75 rows, 26 places (official 65, baidu 9, bing 1): all official non-floorplan
+    auto_keep/review images plus credible non-official auto_keeps.
+
+5. RETRIEVAL IMPACT
+  Method: existing train references plus selected scraped images as extra
+  references; per-place maximum cosine similarity; unchanged matching
+  thresholds. No classifier retraining was run and no production index was
+  changed.
+
+  Holdout (424 queries):
+    baseline   first-right 76.9%  top3 88.0%  confident_wrong 15
+    curated    first-right 77.6%  top3 88.0%  confident_wrong 14
+    inclusive  first-right 77.4%  top3 88.0%  confident_wrong 14
+    curated:   +3 gained, 0 lost. Gains: hall_12 (1), hall_16 (1),
+               nanyang_lake (1). Affected queries: 106;
+               first-right 70.8% -> 73.6%; top3 83.0% -> 84.0%.
+    inclusive: +3 gained, 1 lost. The loss is sports_recreation_centre
+               classified as pioneer_hall.
+
+  Test (video 17, 240 queries):
+    baseline and both selections: first-right 84.2%, top3 88.8%.
+    No gained or lost queries; curated confident 50.0% -> 50.4%.
+
+  Sparse places (<10 train images), holdout subset only:
+    55 queries, 31 places. Baseline first-right 40.0%, top3 56.4%.
+    Curated/inclusive first-right 43.6%, top3 58.2%.
+    The test set has 0 sparse queries, so this gain is not independently
+    confirmed.
+
+  Non-NTU safety:
+    Actual test set (1,000 photos, MegaLoc embeddings cached in
+    data/scraped_ntu/emb_non_ntu_test_megaloc.npz):
+      baseline   confident 0.2%  not_ntu 85.8%  mean top 0.120
+      curated    confident 0.2%  not_ntu 85.8%  mean top 0.120
+      inclusive  confident 0.2%  not_ntu 85.8%  mean top 0.120
+    choose proxy (2,000 photos):
+      baseline   confident 0.1%  not_ntu 85.7%
+      curated    confident 0.1%  not_ntu 85.5%
+      inclusive  confident 0.1%  not_ntu 85.5%
+
+  Full output: data/scraped_ntu/impact_eval.txt
+
+6. REPRODUCE
+  python -X utf8 scripts/scrape_ntu_images.py --engine official --group all
+  python -X utf8 scripts/filter_scraped_ntu.py
+  python -X utf8 scripts/evaluate_scraped_ntu.py
+
+  Changed files/artifacts:
+    scripts/scrape_ntu_images.py    scraper (bing|baidu|official engines)
+    scripts/filter_scraped_ntu.py   candidate filtering and contact sheets
+    scripts/evaluate_scraped_ntu.py retrieval impact evaluation
+    data/scraped_ntu/candidates.csv
+    data/scraped_ntu/candidates_filtered.csv
+    data/scraped_ntu/candidate_measures.csv
+    data/scraped_ntu/emb_megaloc.npz
+    data/scraped_ntu/emb_kind.npz
+    data/scraped_ntu/emb_non_ntu_test_megaloc.npz
+    data/scraped_ntu/selected_curated.csv
+    data/scraped_ntu/selected_inclusive.csv
+    data/scraped_ntu/impact_eval.txt
+    data/scraped_ntu/impact_*_gained.csv and *_lost.csv
+    data/scraped_ntu/raw/           downloaded images
+    data/scraped_ntu/sheets/        visual review contact sheets
+
+  No production training_manifest.csv, places.yaml, config.yaml or index was
+  changed by this scraping experiment.
+  Test suite at time of review: 63 passed.

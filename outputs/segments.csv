@@ -34,7 +34,7 @@ segment_id,video_id,start_sec,end_sec,place_id,zone,level,suggested_place_id,sou
 01_s033,01,657,658,unknown,,,,,0,,,filmed from South Spine but the picture shows the Hive,round towers seen from the edge of the food court seating,2,0
 01_s034,01,659,689,the_hive,exterior,,,chapter,1,659s chapter: The Hive Exterior,,,round towers seen from the road and the covered walkway,22,9
 01_s035,01,690,709,the_hive,atrium,,,chapter,1,690s chapter: The Hive Interior,,,atrium with curved balconies,16,4
-01_s036,01,710,769,the_hive,classrooms,,,chapter+sign,4,710s chapter: The Hive Classrooms; 715s sign: LHS TR+; 722s sign: LHS TR+; 726s sign: LHS TR+,,,"classroom doors, balcony corridor and stairwell",49,11
+01_s036,01,710,769,the_hive,classrooms,,,chapter+human+sign,4,710s chapter: The Hive Classrooms; 715s sign: LHS TR+; 722s sign: LHS TR+; 726s sign: LHS TR+,,,"classroom doors, balcony corridor and stairwell",49,11
 01_s037,01,770,783,the_hive,atrium,,,propagated,1,770-783s match: same view as 766-769 s,,,atrium seen from a balcony,14,0
 01_s038,01,784,809,the_hive,ground_floor,,,chapter,1,784s chapter: The Hive Ground Floor,,,ground floor under the towers,26,0
 01_s039,01,810,843,the_hive,exterior,,,chapter,1,784s chapter: The Hive Ground Floor,,,paved forecourt and the towers from outside,22,12
@@ -48,12 +48,12 @@ segment_id,video_id,start_sec,end_sec,place_id,zone,level,suggested_place_id,sou
 01_s047,01,1032,1032,unknown,,,,,0,,,,transition flash,0,1
 01_s048,01,1033,1047,the_hive,exterior,,,propagated,1,1033-1047s match: same view as 835-836 s,,,closing still of the round towers from the road,1,14
 09_s001,09,0,3,unknown,,,,,0,,,,black opening,0,16
-09_s002,09,4,42,the_hive,exterior,,,narration+propagated,1,15-41s narration: caption card THE HIVE,,views at yaw 180 and 270 face away from the building,round towers and the road in front,17,139
+09_s002,09,4,42,the_hive,exterior,,,human+narration+propagated,1,15-41s narration: caption card THE HIVE,,views at yaw 180 and 270 face away from the building,round towers and the road in front,17,139
 09_s003,09,43,65,the_hive,atrium,,,narration+propagated,1,47-49s narration: caption: Wifi access throughout The Hive,,,ground floor of the atrium with a cafe and shop,7,85
 09_s004,09,66,87,the_hive,classrooms,,,narration+propagated,1,"69-76s narration: caption: flipped classroom learning, clustered seating",,,round-table classroom with screens,4,84
 09_s005,09,88,105,the_hive,,,,narration+propagated,1,"90-92s narration: caption: rooftop garden, study spots",,,upper level with a rooftop garden,7,65
 09_s006,09,106,138,the_hive,library_outpost,,,narration+propagated,2,108s narration: caption: 24/7 library; 131-135s landmark: shelf label Course Reserves HSS / NBS,,,library shelves and seats,12,120
-09_s007,09,139,149,the_hive,exterior,,,propagated,1,"131-135s landmark: shelf label Course Reserves HSS / NBS, one shot earlier",,,round towers at night,4,40
+09_s007,09,139,149,the_hive,exterior,,,human+propagated,1,"131-135s landmark: shelf label Course Reserves HSS / NBS, one shot earlier",,,round towers at night,4,40
 09_s008,09,150,157,unknown,,,,,0,,,,white end card,1,31
 11_s001,11,0,20,gaia,exterior,,,propagated+sign,2,0s sign: Nanyang Business School on the building; 16-17s sign: NBS / Nanyang Business School on the lawn wall,,3-7 s pan across the road from the same spot,long timber and white facade,20,1
 11_s002,11,21,23,unknown,,,,,0,,,,selfie with a subscribe graphic,0,3

@@ -1,0 +1,253 @@
+# Which place each folder of the Private Photo Dataset shows. The user confirmed the folders as the labels.
+# folders: rank in outputs/private_photo_dataset_places.csv -> place_id or place_id/zone, from places.yaml.
+#          `unknown`: the folder covers the whole campus, so it names no spot.
+# exceptions: photos treated differently from their folder, "rank.photo_index", read by eye from contact sheets.
+#          keep    = shows the place, although the photo-type model took it for food, text or a person
+#          skip    = shows no NTU spot at all, dropped
+#          unknown = shows something else, and I cannot tell what
+#          a place = shows this place instead. A guess: used only if MegaLoc agrees, and then only for review
+#          confirmed: true = the user said so, so it is used like a folder label
+folders: rank in outputs/private_photo_dataset_places.csv -> place_id or place_id/zone, from places.yaml.
+#          `unknown`: the folder covers the whole campus, so it names no spot.
+# photos:  exceptions, "rank.photo_index" -> [label, reason], for photos that plainly show something else.
+#          Label `skip` drops the photo: it shows no NTU spot at all.
+folders:
+  1: north_hill/a_hot_hideout
+  2: unknown
+  3: north_spine
+  4: canteen_2
+  5: north_spine/pen_and_inc
+  6: north_spine/one_stop_sac
+  7: north_spine/popeyes
+  8: north_spine/food_court
+  9: south_spine/food_court
+  10: yunnan_garden
+  11: north_spine/mcdonalds
+  12: the_hive
+  13: canteen_9
+  14: sbs/quad_cafe
+  15: nanyang_executive_centre
+  16: university_health_service/raffles_dental
+  17: north_spine/blue_ocean
+  18: sports_recreation_centre
+  19: canteen_2
+  20: canteen_16
+  21: north_spine/each_a_cup
+  22: north_spine/supermarket
+  23: north_hill/food_court
+  24: university_health_service/raffles_medical
+  25: north_spine/octobox
+  26: nanyang_crescent_halls
+  27: nanyang_crescent_halls/food_court
+  28: canteen_11
+  29: sports_recreation_centre
+  30: nie/canteen
+  31: canteen_14
+  32: north_spine/starbucks
+  33: lwn_library
+  34: nie
+  35: the_arc/dominos
+  36: chinese_heritage_centre
+  37: andes_by_astons
+  38: graduate_hall_2
+  39: north_hill/anandas_taj
+  40: the_arc
+  41: north_spine/chicha_san_chen
+  42: ntuitive/connect71_cafe
+  43: sbs/chinese_medicine_clinic
+  44: north_spine/paiks_bibim
+  45: pioneer_hall
+  46: north_spine/acai_guru
+  47: learning_vision
+  48: north_spine/soup_spoon_union
+  49: adm
+  50: north_spine/crowded_bowl
+  51: hall_11
+  52: pioneer_hall/food_court
+  53: north_spine/pasta_express
+  54: graduate_hall_1
+  55: nanyang_auditorium
+  56: hall_6
+  57: north_spine/gelare
+  58: hall_12
+  59: north_spine/venture_drive_coffee
+  60: gaia
+  61: north_spine/subway
+  62: the_hive/coop_cafe
+  63: hall_15
+  64: hall_3
+  65: north_hill/gym
+  66: hall_5
+  67: hall_8
+  68: maple_residences
+  69: north_hill/tanjong_hall
+  70: hall_4
+  71: north_hill/binjai_hall
+  72: canteen_4
+  73: hall_14
+  74: spms
+  75: crescent_hall
+  76: hall_10
+  77: gaia                      # "Nanyang Business School": mostly Gaia, but some photos show the old school block (see exceptions)
+  78: north_hill/banyan_hall
+  79: university_health_service
+  80: hall_16
+  81: sports_recreation_centre/anytime_fitness
+  82: north_spine/encik_tan
+  83: north_spine/boost_juice
+  84: hall_9
+  85: eee
+  86: hall_13
+  87: man_le_restaurant
+  88: rsis
+  89: shhk
+  90: north_spine/ocbc_frank
+  91: north_spine/block_n3
+  92: experimental_medicine/junes_breathe_cafe
+  93: nie/library
+  94: sbs
+  95: canteen_2/seven_eleven
+  96: computer_science
+  97: north_spine/mr_bean
+  98: north_spine/thai_dynasty
+  99: north_spine/bismillah_biryani
+  100: nanyang_musollah
+  101: academic_building_north
+  102: wkwsci
+  103: south_spine/luckin_coffee
+  104: north_spine/bakery_cuisine
+  105: ntuitive/ether_skateboards
+  106: exam_hall_c
+  107: north_spine/seven_tea
+  108: lee_kong_chian_lt
+  109: canteen_1
+  110: north_spine/business_library
+  111: asian_school_environment
+  112: canteen_2/itsbubblin
+  113: north_spine/lt10
+  114: south_spine/lt23
+  115: ntuitive
+  116: north_spine/u_shop
+  117: nanyang_lake
+  118: rtp
+  119: cee
+  120: south_spine/food_court
+  121: north_spine/food_court
+  122: academic_building_north
+  123: south_spine/chinese_library
+  124: north_spine/lt1a
+  125: south_spine/ncpa
+  126: north_spine/lt8
+  127: mse
+  128: north_spine/booklink
+  129: south_spine/coffee_faculty
+  130: south_spine/food_court
+  131: academic_building_north
+  132: south_spine/food_court
+  133: north_spine/lt17
+  134: north_spine/library_instructional_commons
+  135: the_hive/library_outpost
+  136: south_spine/musollah
+  137: bus_stop_hall_2
+  138: north_spine/lt5
+  139: bus_stop_nie_blk_2
+  140: hall_7
+  141: north_spine/lt19a
+  142: admin_building
+  143: cceb_nanyang_link
+  144: north_spine/lt1
+  145: atmri
+  146: bus_stop_blk_41
+  147: north_hill/food_court
+  148: nanyang_crescent_halls/food_court
+  149: canteen_9
+  150: ntuitive/moovaz
+exceptions:
+  - label: keep
+    reason: "shows the place"
+    photos: ["55.24", "55.18", "55.15", "55.11", "55.26", "55.4", "55.28", "55.2", "55.17", "55.25", "92.11", "21.3", "49.38", "49.19", "11.30", "11.7", "21.14", "22.7", "71.6", "72.4", "72.24", "5.70", "18.37", "128.2", "95.9", "143.3", "36.79", "36.24", "36.33", "36.14", "59.18", "17.7", "130.11", "90.2", "69.9", "126.3", "140.6"]
+  - label: skip
+    reason: "no spot shown: food, product, poster, animal, sky or close-up"
+    photos: ["150.3", "16.1", "16.3", "24.10", "1.5", "39.4", "23.27", "101.6", "6.6", "28.12", "72.26", "4.6", "55.19", "69.8", "2.78", "114.2", "114.3", "93.9", "133.3", "58.4", "26.6", "26.15", "26.24", "65.7", "65.8", "18.2", "18.8", "18.26", "18.27", "34.30", "63.8", "70.10", "126.6", "19.8", "8.49", "36.22"]
+  - label: skip
+    reason: "looks off campus"
+    photos: ["101.4", "101.9", "101.10", "101.11", "131.1", "131.3", "131.4", "36.12"]
+  - label: the_hive
+    reason: "round stacked towers or their atrium"
+    photos: ["74.9", "88.3", "88.5", "88.8", "89.2", "89.3", "89.5", "89.12", "89.15", "89.18", "108.4", "108.6", "108.7", "108.8", "134.2", "134.4", "3.20", "3.28", "10.10", "10.20", "10.28", "10.70", "10.80", "10.90", "10.100", "36.9", "36.19", "36.27", "36.28", "36.36", "36.67", "36.76", "36.78", "9.6", "9.15", "9.25", "9.35", "9.44", "9.65", "62.3", "62.7", "62.11", "2.1", "2.5", "2.11", "2.15", "2.21", "2.31", "2.41", "2.61", "2.71", "2.81", "2.91", "2.98"]
+  - label: yunnan_garden
+    reason: "Nantah monument, gate, red pavilion or garden paths"
+    photos: ["36.6", "36.16", "36.26", "36.30", "36.35", "36.38", "36.43", "36.53", "36.65", "36.69", "36.74", "2.2", "2.4", "2.6", "2.10", "2.14", "2.16", "2.20", "2.24", "2.25", "2.33", "2.37", "2.42", "2.52", "2.64", "2.67", "2.74", "2.76", "2.84", "2.85", "2.87", "2.94", "2.95", "2.97"]
+  - label: chinese_heritage_centre
+    reason: "white front with red doors"
+    photos: ["77.9", "10.6", "10.16", "10.25", "10.35", "10.66", "10.76", "2.3", "2.13", "2.23", "2.32", "2.63", "2.73", "2.83", "2.93"]
+  - label: gaia
+    reason: "timber building"
+    photos: ["108.10", "2.12", "2.18", "2.28", "2.30", "2.36", "2.45", "2.62", "2.70", "2.79", "2.82", "2.90", "2.92", "2.100"]
+  - label: adm
+    reason: "grass roof"
+    photos: ["2.7", "2.17", "2.65"]
+  - label: shhk
+    reason: "building front"
+    photos: ["2.19"]
+  - label: sports_recreation_centre
+    reason: "sports hall or track"
+    photos: ["2.48", "2.55"]
+  - label: rsis
+    reason: "sign"
+    photos: ["2.75"]
+  - label: north_spine/aia_canopy
+    reason: "canopy"
+    photos: ["88.4", "88.6", "124.4", "33.4", "33.10", "33.13", "33.16", "2.39"]
+  - label: experimental_medicine
+    reason: "building"
+    photos: ["94.6", "94.8"]
+  - label: the_arc
+    reason: "building"
+    photos: ["101.1"]
+  - label: north_spine
+    reason: "right building or area, not the spot in the folder name"
+    photos: ["94.7", "113.3", "138.3", "134.6"]
+  - label: south_spine
+    reason: "right building, not the spot in the folder name"
+    photos: ["136.1", "136.3"]
+  - label: south_spine
+    reason: "old Business School block"
+    photos: ["77.2", "77.4", "77.8", "77.13"]
+  - label: sports_recreation_centre
+    reason: "right building, not the gym"
+    photos: ["81.1", "81.4"]
+  - label: north_hill
+    reason: "right estate, not this hall"
+    photos: ["69.6", "78.4", "78.12"]
+  - label: pioneer_hall/food_court
+    reason: "the food court"
+    photos: ["45.9"]
+  - label: unknown
+    reason: "shows something else"
+    photos: ["77.7", "88.7", "88.9", "91.5", "91.9", "134.1", "134.3", "125.4", "101.2", "101.3", "101.5", "101.7", "101.12", "131.2", "126.5", "133.1", "133.2", "108.3", "108.9", "111.5", "33.5", "15.27", "67.7", "26.8", "3.34", "29.8", "29.20", "12.10", "12.20", "12.40", "12.79", "12.96"]
+  - label: the_hive
+    reason: "round towers; found by the MegaLoc check"
+    photos: ["116.2", "10.38"]
+  - label: computer_science
+    reason: "long white block, same view as 96.1; found by the MegaLoc check"
+    photos: ["12.83"]
+  - label: canteen_11
+    reason: "the canteen beside the hall; found by the MegaLoc check"
+    photos: ["76.4", "76.9", "51.3"]
+  - label: canteen_14
+    reason: "the canteen beside the hall; found by the MegaLoc check"
+    photos: ["73.4"]
+  - label: adm
+    reason: "grass roof beside the road; found by the MegaLoc check"
+    photos: ["34.18"]
+  - label: unknown
+    reason: "sunset or stall that matches another place; found by the MegaLoc check"
+    photos: ["106.2", "148.2"]
+  - label: shhk
+    confirmed: true
+    reason: "College of Humanities, Arts & Social Sciences: white front with grey louvres. The user: this is not the Hive"
+    photos: ["12.16", "12.26", "108.5"]
+  - label: unknown
+    reason: "garden between the college, Gaia and the Hive; no building is the subject"
+    photos: ["12.6"]

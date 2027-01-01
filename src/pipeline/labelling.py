@@ -95,13 +95,23 @@ def problems(video_id, timeline, places, cfg, last_sec):
         bare = [t for t in range(a, b + 1) if label_source(t, s, timeline, cfg) is None]
         if bare:
             out.append(f"{where}: no evidence reaches {bare[0]}-{bare[-1]}s ({len(bare)} frames)")
+    for c in timeline.get("confirmed", []):
+        if c["place"] not in places or (c.get("zone") and c["zone"] not in places[c["place"]].get("zones", [])):
+            out.append(f"video {video_id} {c['t']}: confirmed place {c['place']} is not in places.yaml")
     if expected != last_sec + 1:
         out.append(f"video {video_id}: timeline ends at {expected - 1}, frames end at {last_sec}")
     return out
 
 
-def label_frame(sec, reason, segment, segment_id, timeline, cfg):
+def confirmed(sec, yaw, timeline):
+    """The place a person confirmed for this second, and for this view of a 360 video, or None."""
+    return next((c for c in timeline.get("confirmed", []) if _gap(sec, c["t"]) == 0 and c.get("yaw", yaw) == yaw), None)
+
+
+def label_frame(sec, reason, segment, segment_id, timeline, cfg, yaw=""):
     """Manifest label columns for one frame. A blank frame shows nothing, so it is always unknown."""
+    if fixed := confirmed(sec, yaw, timeline):
+        segment = {**fixed, "why": [[fixed["t"], "human", "user"]]}
     known = segment["place"] != "unknown" and reason != "blank"
     source = label_source(sec, segment, timeline, cfg) if known else ""
     kind, text = sign_at(sec, timeline)

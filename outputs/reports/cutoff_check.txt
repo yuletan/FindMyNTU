@@ -1,0 +1,24 @@
+Answer page: test of the three answers
+
+Thresholds: confident at 0.25 or more and 0.03 ahead of the second place; probably not in NTU below 0.15.
+Reference: 2867 labelled NTU images, 71 places.
+
+                                           photos  confident  not sure  not NTU
+Non-NTU, used to choose: look-alikes          500       0.0%     18.4%    81.6%
+Non-NTU, used to choose: other                500       0.0%     10.6%    89.4%
+Non-NTU, fresh: look-alikes                   500       0.2%     18.4%    81.4%
+Non-NTU, fresh: other                         500       0.2%      9.6%    90.2%
+NTU, held-back photos                         424      57.5%     33.0%     9.4%
+NTU, video 17                                 240      50.0%     42.1%     7.9%
+
+How often the place is right, by answer
+  NTU, held-back photos    confident   244 photos: first place right 93.9%, in the three 99.2%
+  NTU, held-back photos    not_sure    140 photos: first place right 60.7%, in the three 79.3%
+  NTU, held-back photos    not_ntu      40 photos: first place right 30.0%, in the three 50.0%
+  NTU, video 17            confident   120 photos: first place right 99.2%, in the three 100.0%
+  NTU, video 17            not_sure    101 photos: first place right 72.3%, in the three 79.2%
+  NTU, video 17            not_ntu      19 photos: first place right 52.6%, in the three 68.4%
+
+Non-NTU photos answered with confidence: 2
+  0.31 north_spine            data/non_ntu/test/lookalike/coffee_shop__Places365_val_00007854.jpg
+  0.25 canteen_11             data/non_ntu/test/other/ice_cream_parlor__Places365_val_00027279.jpg

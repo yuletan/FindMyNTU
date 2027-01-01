@@ -25,6 +25,7 @@
 #   eee      https://www.ntu.edu.sg/eee/about-us/contact-us
 #   ccds     https://www.ntu.edu.sg/computing/contact-us/general-office
 #   ntuitive https://blogs.ntu.edu.sg/admcareers/companies/company/?id=co80
+#   folders  Name and address in outputs/private_photo_dataset_places.csv; the user confirmed the photo folders as labels
 
 places:
   # ---- Pilot buildings ----
@@ -37,7 +38,7 @@ places:
     source: [uob, art, osm]                            # renamed UOB Innovation Hub in March 2026
     blocks: [LHS]
     levels: ["1", "2", "3", "4", "5", "6", "7", "8"]   # video 17 narration: "eight levels". Basements also exist.
-    zones: [exterior, ground_floor, atrium, classrooms, library_outpost, comms_cube]
+    zones: [exterior, ground_floor, atrium, classrooms, library_outpost, comms_cube, coop_cafe]
 
   - place_id: gaia
     name: Gaia
@@ -59,7 +60,11 @@ places:
     source: [osm, art]
     blocks: [NS, N1, N2, N3, N4]
     levels: []
-    zones: [plaza, retail, food_court, mcdonalds, supermarket, booklink, aia_canopy]   # aia_canopy was called Canopy Stage before 2023 (canopy)
+    zones: [plaza, retail, food_court, mcdonalds, supermarket, booklink, aia_canopy,
+            pen_and_inc, one_stop_sac, popeyes, blue_ocean, each_a_cup, octobox, starbucks, chicha_san_chen, paiks_bibim,
+            acai_guru, soup_spoon_union, crowded_bowl, pasta_express, gelare, venture_drive_coffee, subway, encik_tan,
+            boost_juice, ocbc_frank, block_n3, mr_bean, thai_dynasty, bismillah_biryani, bakery_cuisine, seven_tea,
+            business_library, library_instructional_commons, u_shop, lt1, lt1a, lt5, lt8, lt10, lt17, lt19a]   # aia_canopy was called Canopy Stage before 2023 (canopy)
 
   # ---- Other seed places ----
   - place_id: the_arc
@@ -70,7 +75,7 @@ places:
     source: [osm, art]
     blocks: [LHN]
     levels: ["1", "2", "3", "4", "5", "6"]             # art: six storeys
-    zones: []
+    zones: [dominos]
 
   - place_id: south_spine
     name: South Spine
@@ -80,7 +85,7 @@ places:
     source: [osm]
     blocks: [SS, S1, S2, S3, S4]
     levels: []
-    zones: [food_court, study_areas, coffee_faculty, basement_carpark]   # coffee_faculty (top floor) and basement_carpark (car park walkway with study benches) are on the side towards North Spine, by Nanyang Auditorium and TCT-LT (user). Fine Food is the food_court: video 12 at 13:40 and video 01 at 9:43 show the same hall
+    zones: [food_court, study_areas, coffee_faculty, basement_carpark, luckin_coffee, lt23, chinese_library, ncpa, musollah]   # coffee_faculty (top floor) and basement_carpark (car park walkway with study benches) are on the side towards North Spine, by Nanyang Auditorium and TCT-LT (user). Fine Food is the food_court: video 12 at 13:40 and video 01 at 9:43 show the same hall
 
   - place_id: lwn_library
     name: Lee Wee Nam Library
@@ -101,16 +106,16 @@ places:
 
   # ---- Separate teaching and research buildings ----
   - {place_id: spms, name: School of Physical and Mathematical Sciences, aliases: [SPMS, MAS Atrium], parent: null, status: checked, source: [osm], zones: [lobby, mas_atrium, lecture_theatres, tutorial_rooms, physics_labs, chemistry_labs]}
-  - {place_id: cceb, name: "School of Chemistry, Chemical Engineering and Biotechnology", aliases: [CCEB, SCBE, Chemical and Biomedical Engineering Building], parent: null, status: checked, source: [cceb, osm], blocks: [N1.2, N1.3], ask: "The school also has a site at 21 Nanyang Link, beside SPMS. This entry means blocks N1.2 and N1.3 only."}
-  - {place_id: sbs, name: School of Biological Sciences, aliases: [SBS], parent: null, status: checked, source: [osm]}
-  - {place_id: experimental_medicine, name: Experimental Medicine Building, aliases: [Experimental Medical Building, Lee Kong Chian School of Medicine, LKCMedicine], parent: null, status: checked, source: [osm]}
+  - {place_id: cceb, name: "School of Chemistry, Chemical Engineering and Biotechnology", aliases: [CCEB, SCBE, Chemical and Biomedical Engineering Building], parent: null, status: checked, source: [cceb, osm], blocks: [N1.2, N1.3], ask: "The school also has a site at 21 Nanyang Link, beside SPMS. This entry means blocks N1.2 and N1.3 only; the other site is cceb_nanyang_link."}
+  - {place_id: sbs, name: School of Biological Sciences, aliases: [SBS], parent: null, status: checked, source: [osm], zones: [quad_cafe, chinese_medicine_clinic]}
+  - {place_id: experimental_medicine, name: Experimental Medicine Building, aliases: [Experimental Medical Building, Lee Kong Chian School of Medicine, LKCMedicine], parent: null, status: checked, source: [osm], zones: [junes_breathe_cafe]}
   - {place_id: adm, name: "School of Art, Design and Media", aliases: [ADM], parent: null, status: checked, source: [osm, lta]}
   - {place_id: wkwsci, name: Wee Kim Wee School of Communication and Information, aliases: [WKWSCI, WKW], parent: null, status: checked, source: [osm, lta]}
-  - {place_id: shhk, name: Singapore Hokkien Huay Kuan Building, aliases: [SHHK, SHHK Building, HASS, CoHASS Building, "School of Humanities, Arts and Social Sciences", School of Social Sciences, School of Humanities], parent: null, status: checked, source: [shhk, osm]}
-  - {place_id: nie, name: National Institute of Education, aliases: [NIE], parent: null, status: checked, source: [osm]}
+  - {place_id: shhk, name: Singapore Hokkien Huay Kuan Building, aliases: [SHHK, SHHK Building, HASS, CoHASS Building, "College of Humanities, Arts & Social Sciences", "College of Humanities, Arts and Social Sciences", "School of Humanities, Arts and Social Sciences", School of Social Sciences, School of Humanities], parent: null, status: checked, source: [shhk, osm]}
+  - {place_id: nie, name: National Institute of Education, aliases: [NIE], parent: null, status: checked, source: [osm], zones: [canteen, library]}
   - {place_id: rtp, name: Research Techno Plaza, aliases: [RTP], parent: null, status: checked, source: [osm]}
   - {place_id: simtech, name: Singapore Institute of Manufacturing Technology, aliases: [SIMTech], parent: null, status: checked, source: [osm]}
-  - {place_id: ntuitive, name: NTUitive, aliases: [NTU Innovation Centre], parent: null, status: checked, source: [ntuitive, osm]}   # 71 Nanyang Drive. Not the older centre where Gaia is: that site was already hoarded off in video 09 (2019)
+  - {place_id: ntuitive, name: NTUitive, aliases: [NTU Innovation Centre], parent: null, status: checked, source: [ntuitive, osm], zones: [connect71_cafe, ether_skateboards, moovaz]}   # 71 Nanyang Drive. Not the older centre where Gaia is: that site was already hoarded off in video 09 (2019)
   - {place_id: asian_school_environment, name: Asian School of the Environment, aliases: [ASE, Earth Observatory of Singapore, EOS], parent: null, status: confirmed, source: [osm]}   # beside North Spine
   - {place_id: exam_hall_c, name: Exam Hall C, aliases: [Hall C, Examination Hall C], parent: north_spine, status: checked, source: [exams], blocks: [N2-B2C-12]}
 
@@ -127,7 +132,49 @@ places:
   - {place_id: hall_2, name: Hall of Residence 2, aliases: [Hall 2], parent: null, status: checked, source: [lta]}
   - {place_id: hall_6, name: Hall of Residence 6, aliases: [Hall 6], parent: null, status: checked, source: [lta]}
   - {place_id: hall_7, name: Hall of Residence 7, aliases: [Hall 7], parent: null, status: checked, source: [osm]}
-  - {place_id: north_hill, name: North Hill, aliases: [Binjai Hall, Tanjong Hall, Banyan Hall], parent: null, status: checked, source: [osm]}
+  - {place_id: north_hill, name: North Hill, aliases: [Binjai Hall, Tanjong Hall, Banyan Hall], parent: null, status: checked, source: [osm], zones: [a_hot_hideout, food_court, anandas_taj, gym, tanjong_hall, binjai_hall, banyan_hall]}
+
+  # ---- Added from the Private Photo Dataset. A canteen has a hall as parent only when both share one address. ----
+  - {place_id: academic_building_north, name: "Academic Building North", aliases: [ABN, TUM Asia, DAAD Information Centre Singapore], parent: null, status: confirmed, source: [folders], blocks: [ABN]}
+  - {place_id: mse, name: "School of Materials Science and Engineering", aliases: [MSE], parent: north_spine, status: confirmed, source: [folders], blocks: [N4.1]}
+  - {place_id: atmri, name: "Air Traffic Management Research Institute", aliases: [ATMRI], parent: north_spine, status: confirmed, source: [folders], blocks: [N3.2]}
+  - {place_id: rsis, name: "S. Rajaratnam School of International Studies", aliases: [RSIS], parent: south_spine, status: confirmed, source: [folders]}
+  - {place_id: cceb_nanyang_link, name: "CCEB at 21 Nanyang Link", aliases: [], parent: null, status: confirmed, source: [folders]}
+  - {place_id: university_health_service, name: "University Health Service", aliases: [UHS], parent: null, status: confirmed, source: [folders], zones: [raffles_dental, raffles_medical]}
+  - {place_id: sports_recreation_centre, name: "Sports and Recreation Centre", aliases: [SRC, The Wave], parent: null, status: confirmed, source: [folders], zones: [anytime_fitness]}
+  - {place_id: nanyang_executive_centre, name: "Nanyang Executive Centre", aliases: [NEC], parent: null, status: confirmed, source: [folders]}
+  - {place_id: nanyang_musollah, name: "Nanyang Musollah", aliases: [], parent: null, status: confirmed, source: [folders]}
+  - {place_id: learning_vision, name: "Learning Vision (childcare centre)", aliases: [], parent: null, status: confirmed, source: [folders]}
+  - {place_id: man_le_restaurant, name: "Man Le Restaurant", aliases: [], parent: null, status: confirmed, source: [folders]}
+  - {place_id: canteen_1, name: "Canteen 1", aliases: [Food Court 1], parent: null, status: confirmed, source: [folders]}
+  - {place_id: canteen_2, name: "Canteen 2", aliases: [Food Court 2], parent: null, status: confirmed, source: [folders], zones: [itsbubblin, seven_eleven]}
+  - {place_id: canteen_4, name: "Canteen 4", aliases: [Food Court 4], parent: hall_4, status: confirmed, source: [folders]}
+  - {place_id: canteen_9, name: "Canteen 9", aliases: [Food Court 9], parent: hall_9, status: confirmed, source: [folders]}
+  - {place_id: canteen_11, name: "Canteen 11", aliases: [Food Court 11], parent: hall_11, status: confirmed, source: [folders]}
+  - {place_id: canteen_14, name: "Canteen 14", aliases: [Food Court 14], parent: hall_14, status: confirmed, source: [folders]}
+  - {place_id: canteen_16, name: "Canteen 16", aliases: [Food Court 16], parent: hall_16, status: confirmed, source: [folders]}
+  - {place_id: andes_by_astons, name: "ANDES by ASTONS", aliases: [], parent: hall_13, status: confirmed, source: [folders]}
+  - {place_id: hall_3, name: "Hall of Residence 3", aliases: [Hall 3], parent: null, status: confirmed, source: [folders]}
+  - {place_id: hall_4, name: "Hall of Residence 4", aliases: [Hall 4], parent: null, status: confirmed, source: [folders]}
+  - {place_id: hall_5, name: "Hall of Residence 5", aliases: [Hall 5], parent: null, status: confirmed, source: [folders]}
+  - {place_id: hall_8, name: "Hall of Residence 8", aliases: [Hall 8], parent: null, status: confirmed, source: [folders]}
+  - {place_id: hall_9, name: "Hall of Residence 9", aliases: [Hall 9], parent: null, status: confirmed, source: [folders]}
+  - {place_id: hall_10, name: "Hall of Residence 10", aliases: [Hall 10], parent: null, status: confirmed, source: [folders]}
+  - {place_id: hall_11, name: "Hall of Residence 11", aliases: [Hall 11], parent: null, status: confirmed, source: [folders]}
+  - {place_id: hall_12, name: "Hall of Residence 12", aliases: [Hall 12], parent: null, status: confirmed, source: [folders]}
+  - {place_id: hall_13, name: "Hall of Residence 13", aliases: [Hall 13], parent: null, status: confirmed, source: [folders]}
+  - {place_id: hall_14, name: "Hall of Residence 14", aliases: [Hall 14], parent: null, status: confirmed, source: [folders]}
+  - {place_id: hall_15, name: "Hall of Residence 15", aliases: [Hall 15], parent: null, status: confirmed, source: [folders]}
+  - {place_id: hall_16, name: "Hall of Residence 16", aliases: [Hall 16], parent: null, status: confirmed, source: [folders]}
+  - {place_id: graduate_hall_1, name: "Graduate Hall 1", aliases: [], parent: null, status: confirmed, source: [folders]}
+  - {place_id: graduate_hall_2, name: "Graduate Hall 2", aliases: [], parent: null, status: confirmed, source: [folders]}
+  - {place_id: crescent_hall, name: "Crescent Hall", aliases: [], parent: null, status: confirmed, source: [folders]}
+  - {place_id: pioneer_hall, name: "Pioneer Hall", aliases: [], parent: null, status: confirmed, source: [folders], zones: [food_court]}
+  - {place_id: nanyang_crescent_halls, name: "Nanyang Crescent Halls", aliases: [], parent: null, status: confirmed, source: [folders], zones: [food_court]}
+  - {place_id: maple_residences, name: "Maple Residences", aliases: [], parent: null, status: confirmed, source: [folders]}
+  - {place_id: bus_stop_hall_2, name: "Hall 2 bus stop", aliases: [], parent: null, status: confirmed, source: [folders]}
+  - {place_id: bus_stop_nie_blk_2, name: "NIE Blk 2 bus stop", aliases: [], parent: null, status: confirmed, source: [folders]}
+  - {place_id: bus_stop_blk_41, name: "Blk 41 bus stop", aliases: [], parent: null, status: confirmed, source: [folders]}
 
 # Names that must not be turned into a place_id automatically.
 ambiguous_names:
@@ -135,11 +182,53 @@ ambiguous_names:
     rule: Gaia only if the footage is recent enough and the building looks like Gaia. Gaia opened in May 2023, so videos 04 to 09, 12 and 17 cannot show it finished.
   - names: [South Academic Block, Academic Building South]
     rule: Nearly the same words, different buildings. South Academic Block is a video title for South Spine. Academic Building South is the official name of Gaia. Match the full name exactly, never fuzzily.
-  - names: [Academic Building North, ABN]
-    rule: A separate building at 61 Nanyang Drive. Not in the list yet; propose it if a sign shows it.
   - names: [Learning Hub, 学习中心]
     rule: Could be The Hive or The Arc. Needs North/South or a matching picture.
   - names: [canteen, food court, 食堂]
     rule: Exists in several buildings. Needs the building first.
   - names: [McDonald's, Booklink, Chicha San Chen, LiHO]
     rule: Shops move between buildings over the years. A shop sign alone never proves the building.
+
+# Shop names as written on signs, by zone. Only a weak hint for the places that have the zone, see ambiguous_names.
+shops:
+  mcdonalds: [McDonald's]
+  booklink: [Booklink]
+  pen_and_inc: [Pen and Inc, Pen & Inc]
+  popeyes: [Popeyes]
+  blue_ocean: [Blue Ocean]
+  each_a_cup: [Each A Cup, Each-A-Cup]
+  octobox: [Octobox]
+  starbucks: [Starbucks]
+  chicha_san_chen: [Chicha San Chen, 吃茶三千]
+  paiks_bibim: [Paik's Bibim]
+  acai_guru: [Acai Guru]
+  soup_spoon_union: [Soup Spoon Union, The Soup Spoon]
+  crowded_bowl: [Crowded Bowl]
+  pasta_express: [Pasta Express]
+  gelare: [Gelare, Geláre]
+  venture_drive_coffee: [Venture Drive Coffee]
+  subway: [Subway]
+  encik_tan: [Encik Tan]
+  boost_juice: [Boost Juice]
+  ocbc_frank: [Frank by OCBC, OCBC]
+  mr_bean: [Mr Bean]
+  thai_dynasty: [Thai Dynasty]
+  bismillah_biryani: [Bismillah Biryani]
+  bakery_cuisine: [Bakery Cuisine]
+  seven_tea: [7 Tea]
+  dominos: [Domino's]
+  coffee_faculty: [Coffee Faculty]
+  luckin_coffee: [Luckin Coffee]
+  quad_cafe: [Quad Cafe]
+  junes_breathe_cafe: [June's Breathe Cafe]
+  connect71_cafe: [Connect71]
+  ether_skateboards: [Ether Skateboards]
+  moovaz: [Moovaz]
+  a_hot_hideout: [A Hot Hideout]
+  anandas_taj: [Ananda's Taj]
+  raffles_dental: [Raffles Dental]
+  raffles_medical: [Raffles Medical]
+  anytime_fitness: [Anytime Fitness]
+  itsbubblin: [Itsbubblin]
+  seven_eleven: [7-Eleven]
+  coop_cafe: [Co-op Cafe]

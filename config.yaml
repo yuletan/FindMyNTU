@@ -42,6 +42,37 @@ filter:
   max_close_up_pct: 35         # food, laptops, cups and similar objects together
   min_edge_pct: 0.5            # almost no edges: sky, ground or a bare wall
 
+# Private photos. New values, chosen from the score histogram and contact sheets, not yet approved by the user.
+photos:
+  min_place_score: 0.2         # photo-type model: below this a picture is food, a menu, a person or an object
+  same_scene_min: 0.8          # MegaLoc similarity: at or above this, photos stay on the same side of the split
+  holdout_share: 0.2           # share of each place's photo groups kept back to test the model
+  holdout_min_groups: 4        # places with fewer independent photo groups put everything in training
+
+# Answer page. Scores are MegaLoc similarities, not percentages. Chosen with scripts/check_cutoff.py, not yet approved by the user.
+matching:
+  version: v2                  # the default. v2.1: also takes a second look at small details, and splits collages. Why not the default: docs/process.md
+  confident_min: 0.25          # "confident" needs at least this score for the best place
+  confident_lead: 0.03         # and this much more than the second place
+  not_ntu_below: 0.15          # "probably not in NTU"; everything between is "not sure"
+  # Text in the photo (src/pipeline/text_evidence.py). Tuned on training photos and the non-NTU "choose" photos. Not yet approved by the user.
+  text_strong: 0.15            # added to the photo score of a place whose room code or building name is in the photo
+  text_weak: 0.02              # the same for a shop name; only changes the order, never the verdict
+  text_min_score: 0.8          # ignore text the reader is less sure of
+  # Second look (src/pipeline/details.py). Tuned on training photos and the non-NTU "choose" photos, never on the benchmark.
+  collage_min: 0.2             # a picture of a collage counts as an NTU place from this photo score
+  part_min: 0.25               # the same for a part (3 x 3 grid) of a photo that would be turned away
+  detail_places: 10            # closest places that get a second look
+  detail_photos: 5             # photos compared per place
+  detail_min_similarity: 0.65  # two squares match only above this
+  detail_weight: 0.2           # score = photo match + this x log(1 + matched squares)
+  with_details:                # that score is on a larger scale, so it has its own cutoffs
+    not_ntu_below: 0.414       # turns away as many non-NTU "choose" photos as v2 does
+    confident_min: 0.614
+    confident_lead: 0.2
+    text_strong: 0.6
+    text_weak: 0.06
+
 labelling:
   propagate_max_sec: 60
   speech_window_sec: 10

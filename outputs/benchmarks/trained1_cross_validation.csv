@@ -1,0 +1,7 @@
+method,images,tested,first_right,top3_right
+now,photo,1413,0.6971,0.804
+now,frame,1430,0.8804,0.9483
+classifier,photo,1413,0.6815,0.8033
+classifier,frame,1430,0.9,0.9692
+trained match,photo,1413,0.7219,0.8266
+trained match,frame,1430,0.893,0.9566
