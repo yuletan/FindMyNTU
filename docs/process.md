@@ -141,7 +141,7 @@ Only partly. All 663 NTU photos were tested, with text reading on:
 - **Better:** more confident answers that are right as often as before, and far fewer held-back photos wrongly turned away.
 - **Worse:** 18 held-back photos were treated as collages. v2 had 15 of them right, v2.1 has 12. More frames of video 17 are turned away.
 - **A possible strength:** for places with 6 to 20 reference images, v2.1 has 54 of 90 held-back photos right and v2 has 50. This was noticed afterwards, so it is a hint and not a result.
-- **Non-NTU photos:** <!-- NONNTU -->the full test is still running. After the first 140 of 1,000, both versions turned away 113.
+- **Non-NTU photos:** slightly worse. v2.1 turned away 846 of 1,000 and v2 858. Both answered the same 2 with confidence, so the extra ones are "not sure".
 
 **Decision:** v2 stays the default. v2.1 remains available for the cases below. We did not adjust v2.1 to these results, because tuning on the test photos would make the test worthless.
 
@@ -150,7 +150,7 @@ Only partly. All 663 NTU photos were tested, with text reading on:
 | | v2 (default) | v2.1 (optional) |
 |---|---|---|
 | Use it for | Normal photos | Collages and screenshots with several pictures; a second opinion when v2 is unsure or says "not in NTU" |
-| Time per photo | About 0.5 s | About the same when confident, longer for a second look, about 5 s before it turns a photo away |
+| Time per photo | About 0.5 s | About the same when confident, longer for a second look, about 4 s before it turns a photo away |
 | Weak point | A small NTU picture inside a collage is often missed | Can split a normal photo that has strong straight lines |
 
 To switch, set `version` under `matching` in `config.yaml` to `v2` or `v2.1` and restart the page. v2.1 first needs `scripts/embed_squares.py` (2.3 GB on disk).
@@ -228,3 +228,4 @@ Add a line here for every change to the data, method or settings: what, why, and
 | 1 Jan 2027 | Second look and collages, v2.1 | Right place was often second or third; collages failed | No clear gain on normal photos. Optional |
 | 1 Jan 2027 | v2 set as default again | v2.1 is slower without a clear gain | |
 | 1 Jan 2027 | Benchmark saves after each photo | Two runs were lost when the computer or session stopped | A stopped run continues where it was |
+| 2 Jan 2027 | Benchmark of v2.1 finished with the 1,000 non-NTU photos | They were still missing | 84.6% turned away, v2 85.8%. v2 stays the default |

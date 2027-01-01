@@ -60,11 +60,12 @@ v1 is the page before it could read text. v2 ran both ways on the same photos. T
 | NTU video 17 (240) | v2_relabelled | 85.8% | 90.4% | 51.7% | 40.8% | 7.5% | 99.2% |
 | | v2.1 | 85.0% | 90.4% | 57.1% | 31.3% | 11.7% | 99.3% |
 | Non-NTU (1,000) | v2_relabelled | | | 0.2% | 14.0% | 85.8% | |
-| | v2.1 | | | <!-- NONNTU --> running | | | |
+| | v2.1 | | | 0.2% | 15.2% | 84.6% | |
 
 - First place right, v2.1 against v2: +0.5 points on the held-back photos (95% range -1.8 to +2.7) and -0.8 on video 17 (-4.7 to +2.7). That is no clear difference.
 - Confident mistakes: 17 in v2.1 and 16 in v2, among 663 photos.
-- Median time of v2.1 is about 0.5 to 0.8 s for a confident photo match, 0.9 to 1.0 s with a second look, and nearly 5 s for most photos that are turned away. Part of the run was on battery power, which slows the processor, so these times are rough.
+- Non-NTU photos: slightly worse. v2.1 turned away 846 of 1,000 and v2 858. The loss is in the look-alike places (78.6% against 81.4%); other scenes are about equal (90.6% against 90.2%). The same 2 photos were answered with confidence by both.
+- Median time of v2.1 is 0.7 s on the held-back photos, 1.0 s on video 17 and 4.1 s on the non-NTU photos, because a photo is checked in parts before it is turned away. Part of the run was on battery power, which slows the processor, so these times are rough.
 
 ## How text is used
 
